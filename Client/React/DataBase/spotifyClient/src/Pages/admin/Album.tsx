@@ -190,6 +190,18 @@ const AlbumView = () => {
                 </>
             )}
 
+            {addingTrackToAlbum && (
+                <>
+                    <h2>Afegir cançó a {addingTrackToAlbum.title}</h2>
+                    <AddTrackToAlbumForm submit={addTrackToAlbum} />
+                    <button type="button" onClick={() => {
+                        setAddingTrackToAlbum(null);
+                        setShowAlbums(true);
+                    }}>
+                        Cancel·la
+                    </button>
+                </>
+            )}
         </main>
     );
 };
