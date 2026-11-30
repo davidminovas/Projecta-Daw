@@ -25,7 +25,24 @@ const AlbumView = () => {
     }
 
     return (
+        <main>
+            <h1>Àlbum</h1>
+            <button type="button" onClick={() => {
+                setShowForm(true);
+                setError("");
+            }}>Add</button>
 
+            {error && <p role="alert">{error}</p>}
+
+            {showForm && (
+                <>
+                    <AddAlbumForm submit={saveAlbum} />
+                    <button type="button" onClick={() => setShowForm(false)}>
+                        Cancel·la
+                    </button>
+                </>
+            )}
+        </main>
     );
 };
 
