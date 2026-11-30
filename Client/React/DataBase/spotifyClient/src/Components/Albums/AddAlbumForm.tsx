@@ -46,6 +46,7 @@ const AddAlbumForm = (props: AddAlbumFormProps) => {
                             type="text"
                             name="title"
                             defaultValue={props.album?.title}
+                            maxLength={15}
                             required
                         />
                     </label>

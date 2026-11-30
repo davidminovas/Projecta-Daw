@@ -46,7 +46,19 @@ const AlbumView = () => {
                 body: JSON.stringify(album),
             });
 
-            if (!response.ok) throw new Error("No s'ha pogut afegir l'àlbum");
+            if (!response.ok) {
+                const errorBody: unknown = await response.json();
+                if (
+                    typeof errorBody === "object" &&
+                    errorBody !== null &&
+                    "message" in errorBody &&
+                    typeof errorBody.message === "string"
+                ) {
+                    throw new Error(errorBody.message);
+                }
+
+                throw new Error(`No s'ha pogut afegir l'àlbum (${response.status})`);
+            }
 
             setShowForm(false);
             setError("");
