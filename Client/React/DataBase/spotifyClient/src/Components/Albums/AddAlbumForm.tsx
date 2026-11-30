@@ -38,7 +38,48 @@ const AddAlbumForm = (props: AddAlbumFormProps) => {
 
     return (
         <>
-           
+            <h2>{props.album ? "Modificar àlbum" : "Afegir àlbum"}</h2>
+            <form onSubmit={handleSubmit}>
+                <p>
+                    <label>
+                        Títol: <input
+                            type="text"
+                            name="title"
+                            defaultValue={props.album?.title}
+                            required
+                        />
+                    </label>
+                </p>
+                <p>
+                    <label>
+                        Data: <input
+                            type="date"
+                            name="date"
+                            defaultValue={props.album?.date.slice(0, 10) ?? ""}
+                            required
+                        />
+                    </label>
+                </p>
+                <p>
+                    <label>
+                        Artista: <select
+                            name="artist_id"
+                            defaultValue={props.album?.artist_id ?? ""}
+                            required
+                            disabled={artists.length === 0}
+                        >
+                            <option value="" disabled>Tria un artista</option>
+                            {artists.map(artist => (
+                                <option key={artist.id} value={artist.id}>
+                                    {artist.name} — {artist.pseudonym}
+                                </option>
+                            ))}
+                        </select>
+                    </label>
+                </p>
+                {artistError && <p role="alert">{artistError}</p>}
+                <button type="submit" disabled={artists.length === 0}>Desa</button>
+            </form>
         </>
     );
 };
