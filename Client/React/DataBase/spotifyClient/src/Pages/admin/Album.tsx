@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { AlbumCreate } from "../../APIManagement/Album/Interfaces/AlbumCreate";
+import AlbumTracksList from "../../Components/Albums/AlbumTracksList";
 import AddAlbumForm from "../../Components/Albums/AddAlbumForm";
 import AddTrackToAlbumForm from "../../Components/Albums/AddTrackToAlbumForm";
 import { ENV } from "../../config/env";
@@ -11,6 +12,7 @@ const AlbumView = () => {
     const [albums, setAlbums] = useState<Album[]>([]);
     const [editingAlbum, setEditingAlbum] = useState<Album | null>(null);
     const [addingTrackToAlbum, setAddingTrackToAlbum] = useState<Album | null>(null);
+    const [viewingTracksForAlbum, setViewingTracksForAlbum] = useState<string | null>(null);
     const [error, setError] = useState("");
     const [message, setMessage] = useState("");
     const [reloadKey, setReloadKey] = useState(0);
@@ -118,6 +120,7 @@ const AlbumView = () => {
 
             setAddingTrackToAlbum(null);
             setShowAlbums(true);
+            setViewingTracksForAlbum(addingTrackToAlbum.id);
             setMessage("Cançó afegida a l'àlbum.");
             setError("");
         } catch (error) {
@@ -131,6 +134,7 @@ const AlbumView = () => {
             <button type="button" onClick={() => {
                 setEditingAlbum(null);
                 setAddingTrackToAlbum(null);
+                setViewingTracksForAlbum(null);
                 setShowForm(true);
                 setError("");
                 setMessage("");
@@ -152,6 +156,7 @@ const AlbumView = () => {
                             <button type="button" onClick={() => {
                                 setEditingAlbum(album);
                                 setAddingTrackToAlbum(null);
+                                setViewingTracksForAlbum(null);
                                 setShowAlbums(false);
                                 setShowForm(true);
                                 setError("");
@@ -165,6 +170,7 @@ const AlbumView = () => {
                             <button type="button" onClick={() => {
                                 setAddingTrackToAlbum(album);
                                 setEditingAlbum(null);
+                                setViewingTracksForAlbum(null);
                                 setShowAlbums(false);
                                 setShowForm(false);
                                 setError("");
@@ -172,6 +178,16 @@ const AlbumView = () => {
                             }}>
                                 Afegir cançó
                             </button>
+                            <button type="button" onClick={() => {
+                                setViewingTracksForAlbum(current =>
+                                    current === album.id ? null : album.id
+                                );
+                            }}>
+                                {viewingTracksForAlbum === album.id ? "Amaga cançons" : "Veure cançons"}
+                            </button>
+                            {viewingTracksForAlbum === album.id && (
+                                <AlbumTracksList albumId={album.id} />
+                            )}
                         </li>
                     ))}
                 </ul>
@@ -197,6 +213,7 @@ const AlbumView = () => {
                     <button type="button" onClick={() => {
                         setAddingTrackToAlbum(null);
                         setShowAlbums(true);
+                        setViewingTracksForAlbum(addingTrackToAlbum.id);
                     }}>
                         Cancel·la
                     </button>
