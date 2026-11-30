@@ -1,7 +1,7 @@
 import { CreateSuccessService } from "../interfaces/error/createSucessServide";
 import { DeletSuccessService } from "../interfaces/error/deletSuccessServes";
 import { ErrorService } from "../interfaces/error/errorService";
-import { createAlbumTrack, deleteArtistTrack } from "../serveis/albumTrackService";
+import { createAlbumTrack, deleteAlbumTrack, getAlbumTracks } from "../serveis/albumTrackService";
 import { Response, Request } from "express";
 
 
@@ -18,8 +18,13 @@ export async function postAlbumTrackController(req: Request, res: Response): Pro
 
 }
 
+export async function getAlbumTracksController(req: Request, res: Response): Promise<Response> {
+    const tracks = await getAlbumTracks(req.params.albumId as string);
+    return res.status(200).json(tracks);
+}
+
 export async function deleteAlbumTrackController(req: Request, res: Response): Promise<Response> {
-    const result: DeletSuccessService | ErrorService = await deleteArtistTrack(req.params.id as string);
+    const result: DeletSuccessService | ErrorService = await deleteAlbumTrack(req.params.id as string);
 
     if (!result.success) {
         const errorResult = result as ErrorService;
