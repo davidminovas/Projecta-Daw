@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { AlbumCreate } from "../../APIManagement/Album/Interfaces/AlbumCreate";
 import AddAlbumForm from "../../Components/Albums/AddAlbumForm";
+import AddTrackToAlbumForm from "../../Components/Albums/AddTrackToAlbumForm";
 import { ENV } from "../../config/env";
 import type { Album } from "../../Model/Album";
 
@@ -9,7 +10,9 @@ const AlbumView = () => {
     const [showAlbums, setShowAlbums] = useState(false);
     const [albums, setAlbums] = useState<Album[]>([]);
     const [editingAlbum, setEditingAlbum] = useState<Album | null>(null);
+    const [addingTrackToAlbum, setAddingTrackToAlbum] = useState<Album | null>(null);
     const [error, setError] = useState("");
+    const [message, setMessage] = useState("");
     const [reloadKey, setReloadKey] = useState(0);
 
     useEffect(() => {
@@ -96,19 +99,48 @@ const AlbumView = () => {
         }
     }
 
+    async function addTrackToAlbum(trackId: string) {
+        if (!addingTrackToAlbum) return;
+
+        try {
+            const response = await fetch(`${ENV.API_BASE_URL}/albumsTracks`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    album_id: addingTrackToAlbum.id,
+                    track_id: trackId,
+                }),
+            });
+
+            if (!response.ok) {
+                throw new Error(`No s'ha pogut afegir la cançó (${response.status})`);
+            }
+
+            setAddingTrackToAlbum(null);
+            setShowAlbums(true);
+            setMessage("Cançó afegida a l'àlbum.");
+            setError("");
+        } catch (error) {
+            setError(error instanceof Error ? error.message : "Error inesperat");
+        }
+    }
+
     return (
         <main>
             <h1>Àlbum</h1>
             <button type="button" onClick={() => {
                 setEditingAlbum(null);
+
                 setShowForm(true);
                 setError("");
+
             }}>Add</button>
             <button type="button" onClick={() => setReloadKey(key => key + 1)}>
                 Actualitza llista
             </button>
 
             {error && <p role="alert">{error}</p>}
+
 
             {showAlbums && albums.length === 0 && <p>No hi ha àlbums per mostrar.</p>}
 
@@ -119,15 +151,18 @@ const AlbumView = () => {
                             {album.title} — {album.date.slice(0, 10)}
                             <button type="button" onClick={() => {
                                 setEditingAlbum(album);
+
                                 setShowAlbums(false);
                                 setShowForm(true);
                                 setError("");
+
                             }}>
                                 Edit
                             </button>
                             <button type="button" onClick={() => deleteAlbum(album.id)}>
                                 Delete
                             </button>
+
                         </li>
                     ))}
                 </ul>
@@ -145,6 +180,7 @@ const AlbumView = () => {
                     </button>
                 </>
             )}
+
         </main>
     );
 };
