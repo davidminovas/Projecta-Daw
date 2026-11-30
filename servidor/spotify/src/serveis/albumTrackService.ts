@@ -13,19 +13,26 @@ import { DeletSuccessService } from "../interfaces/error/deletSuccessServes";
 
 export async function createAlbumTrack(albumTrack: AlbumTrack): Promise<CreateSuccessService | ErrorService> {
 
-    if (!validatorAlbumTrack(albumTrack)) {
+    if (!await validatorAlbumTrack(albumTrack)) {
         return { success: false, code: 400, message: "Invalid data" };
     }
 
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
 
-    const queryText: string = `Insert INTO AlbumTracks(id,album_id,track_id)
-    VALUES(@id,@album_id,@track_id)
+    request.input("album_id", sql.UniqueIdentifier, albumTrack.album_id);
+    request.input("track_id", sql.UniqueIdentifier, albumTrack.track_id);
+
+    const existing: IResult<AlbumTrackBD> = await request.query(
+        `SELECT id FROM AlbumTracks WHERE album_id = @album_id AND track_id = @track_id`
+    );
+    if (existing.recordset.length > 0) {
+        return { success: false, code: 409, message: "La cançó ja forma part d'aquest àlbum" };
+    }
+
+    const queryText: string = `Insert INTO AlbumTracks(album_id,track_id)
+    VALUES(@album_id,@track_id)
     `;
-    request.input("id", sql.NVarChar, albumTrack.id);
-    request.input("album_id", sql.UniqueIdentifier, albumTrack.album);
-    request.input("track_id", sql.Numeric, albumTrack.track);
 
     const result: IResult<number> = await request.query(queryText);
 
