@@ -39,6 +39,24 @@ const AlbumTracksList = (props: AlbumTracksListProps) => {
         };
     }, [props.albumId, reloadKey]);
 
+    async function removeTrack(albumTrackId: string) {
+        setRemovingTrackId(albumTrackId);
+        try {
+            const response = await fetch(`${ENV.API_BASE_URL}/albumsTracks/${albumTrackId}`, {
+                method: "DELETE",
+            });
+            if (!response.ok) {
+                throw new Error(`No s'ha pogut treure la cançó de l'àlbum (${response.status})`);
+            }
+
+            setError("");
+            setReloadKey(key => key + 1);
+        } catch (error) {
+            setError(error instanceof Error ? error.message : "Error inesperat");
+        } finally {
+            setRemovingTrackId(null);
+        }
+    }
 
     return (
 
