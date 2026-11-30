@@ -47,14 +47,17 @@ const AlbumView = () => {
             });
 
             if (!response.ok) {
-                const errorBody: unknown = await response.json();
-                if (
-                    typeof errorBody === "object" &&
-                    errorBody !== null &&
-                    "message" in errorBody &&
-                    typeof errorBody.message === "string"
-                ) {
-                    throw new Error(errorBody.message);
+                const contentType = response.headers.get("content-type") ?? "";
+                if (contentType.includes("application/json")) {
+                    const errorBody: unknown = await response.json();
+                    if (
+                        typeof errorBody === "object" &&
+                        errorBody !== null &&
+                        "message" in errorBody &&
+                        typeof errorBody.message === "string"
+                    ) {
+                        throw new Error(errorBody.message);
+                    }
                 }
 
                 throw new Error(`No s'ha pogut afegir l'àlbum (${response.status})`);
