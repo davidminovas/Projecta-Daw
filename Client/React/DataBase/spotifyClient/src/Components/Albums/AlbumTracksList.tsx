@@ -6,15 +6,12 @@ import type { AlbumTracksListProps } from "./Types/AlbumTracksListProps";
 const AlbumTracksList = (props: AlbumTracksListProps) => {
     const [tracks, setTracks] = useState<GetAlbumTrack[]>([]);
     const [error, setError] = useState("");
-    const [loading, setLoading] = useState(true);
-    const [removingTrackId, setRemovingTrackId] = useState<string | null>(null);
     const [reloadKey, setReloadKey] = useState(0);
 
     useEffect(() => {
         let isMounted = true;
 
         async function loadTracks() {
-            setLoading(true);
             try {
                 const response = await fetch(`${ENV.API_BASE_URL}/albumsTracks/${props.albumId}`);
                 if (!response.ok) throw new Error("No s'han pogut carregar les cançons de l'àlbum");
@@ -28,8 +25,6 @@ const AlbumTracksList = (props: AlbumTracksListProps) => {
                 if (isMounted) {
                     setError(error instanceof Error ? error.message : "Error inesperat");
                 }
-            } finally {
-                if (isMounted) setLoading(false);
             }
         }
 
@@ -40,7 +35,6 @@ const AlbumTracksList = (props: AlbumTracksListProps) => {
     }, [props.albumId, reloadKey]);
 
     async function removeTrack(albumTrackId: string) {
-        setRemovingTrackId(albumTrackId);
         try {
             const response = await fetch(`${ENV.API_BASE_URL}/albumsTracks/${albumTrackId}`, {
                 method: "DELETE",
@@ -53,13 +47,26 @@ const AlbumTracksList = (props: AlbumTracksListProps) => {
             setReloadKey(key => key + 1);
         } catch (error) {
             setError(error instanceof Error ? error.message : "Error inesperat");
-        } finally {
-            setRemovingTrackId(null);
         }
     }
 
     return (
-
+        <section>
+            {error && <p role="alert">{error}</p>}
+            {tracks.length === 0 && !error && <p>Aquest àlbum encara no té cançons.</p>}
+            {tracks.length > 0 && (
+                <ul>
+                    {tracks.map(track => (
+                        <li key={track.id}>
+                            {track.title} — {track.artist} ({track.duration})
+                            <button type="button" onClick={() => removeTrack(track.id)}>
+                                Treu de l'àlbum
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </section>
     );
 };
 
