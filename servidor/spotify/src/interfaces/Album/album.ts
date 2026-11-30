@@ -1,8 +1,7 @@
 
 
-export interface Album{
-    id: string;
+export interface Album {
     title: string;
-    artist: string; //FK
-    data: Date;
+    artist_id: string;
+    date: string;
 }
