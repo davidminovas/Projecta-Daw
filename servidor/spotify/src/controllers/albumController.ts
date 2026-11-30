@@ -1,5 +1,4 @@
 import { AlbumBD } from "../interfaces/album/albumBD";
-import { Albums } from "../interfaces/data/album/albums";
 import { CreateSuccessService } from "../interfaces/error/createSucessServide";
 import { DeletSuccessService } from "../interfaces/error/deletSuccessServes";
 import { ErrorService } from "../interfaces/error/errorService";
@@ -9,8 +8,8 @@ import { createAlbum, deleteAlbum, getAlbumById, getAllAlbums, substitAlbum } fr
 import { Response, Request } from "express";
 
 export async function getAllAlbumController(_req: Request, res: Response): Promise<Response> {
-    const tracks: AlbumBD[] = await getAllAlbums();
-    return res.status(200).json(tracks);
+    const albums: AlbumBD[] = await getAllAlbums();
+    return res.status(200).json(albums);
 }
 
 export async function getAlbumByIdController(req: Request, res: Response): Promise<Response> {
