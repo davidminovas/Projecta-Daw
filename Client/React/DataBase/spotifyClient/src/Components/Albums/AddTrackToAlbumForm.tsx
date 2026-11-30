@@ -8,7 +8,23 @@ const AddTrackToAlbumForm = (props: AddTrackToAlbumFormProps) => {
     const [selectedTrack, setSelectedTrack] = useState("");
     const [error, setError] = useState("");
 
-  
+    useEffect(() => {
+        async function loadTracks() {
+            try {
+                const response = await fetch(`${ENV.API_BASE_URL}/tracks`);
+                if (!response.ok) throw new Error("No s'han pogut carregar les cançons");
+
+                const list: GetTrack[] = await response.json();
+                setTracks(list);
+            } catch (error) {
+                setError(error instanceof Error ? error.message : "Error inesperat");
+            }
+        }
+
+        void loadTracks();
+    }, []);
+
+
 
     return (
 
