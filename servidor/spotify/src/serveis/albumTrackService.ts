@@ -1,6 +1,7 @@
 
 import { AlbumTrack } from "../interfaces/albumTrack/albumTrack";
 import { AlbumTrackBD } from "../interfaces/albumTrack/albumTrackBD";
+import { AlbumTrackView } from "../interfaces/albumTrack/albumTrackView";
 import { CreateSuccessService } from "../interfaces/error/createSucessServide";
 import { ErrorService } from "../interfaces/error/errorService";
 import { validatorAlbumTrack } from "../validators/albumTrackValidator";
@@ -40,21 +41,35 @@ export async function createAlbumTrack(albumTrack: AlbumTrack): Promise<CreateSu
 
 }
 
+export async function getAlbumTracks(albumId: string): Promise<AlbumTrackView[]> {
+    const pool: ConnectionPool = await getConnection();
+    const request: sql.Request = pool.request();
+    request.input("album_id", sql.UniqueIdentifier, albumId);
 
+    const queryText: string = `
+        SELECT albumTrack.id, albumTrack.album_id, albumTrack.track_id,
+            track.title, artist.name AS artist, track.duration
+        FROM AlbumTracks AS albumTrack
+        INNER JOIN Track AS track ON track.id = albumTrack.track_id
+        INNER JOIN Artist AS artist ON artist.id = track.artist_id
+        WHERE albumTrack.album_id = @album_id
+        ORDER BY track.title
+    `;
+    const result: IResult<AlbumTrackView> = await request.query(queryText);
+    return result.recordset;
+}
 
-export async function deleteArtistTrack(idAlbumTrack: string): Promise<DeletSuccessService | ErrorService> {
+export async function deleteAlbumTrack(idAlbumTrack: string): Promise<DeletSuccessService | ErrorService> {
 
-     const pool: ConnectionPool = await getConnection();
-     const request: sql.Request = pool.request();
- 
-    const queryText: string = `Delete from Track Where AlbumTracks.id = @id`;
+    const pool: ConnectionPool = await getConnection();
+    const request: sql.Request = pool.request();
     request.input("id", sql.UniqueIdentifier, idAlbumTrack);
- 
-     const result: IResult<AlbumTrackBD> = await request.query(queryText);
+
+    const queryText: string = `DELETE FROM AlbumTracks WHERE id = @id`;
+    const result: IResult<AlbumTrackBD> = await request.query(queryText);
     if (result.rowsAffected[0] === 0) {
         return { success: false, code: 404, message: "AlbumTracks not found" };
     }
-
 
     return { success: true, code: 200 } as DeletSuccessService;
 }
