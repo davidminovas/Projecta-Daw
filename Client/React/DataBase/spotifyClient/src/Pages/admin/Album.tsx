@@ -49,8 +49,19 @@ const AlbumView = () => {
                 setShowForm(true);
                 setError("");
             }}>Add</button>
+            <button type="button" onClick={loadAlbums}>Llista</button>
 
             {error && <p role="alert">{error}</p>}
+
+            {showAlbums && (
+                <ul>
+                    {albums.map(album => (
+                        <li key={album.id}>
+                            {album.title} — {album.date.slice(0, 10)}
+                        </li>
+                    ))}
+                </ul>
+            )}
 
             {showForm && (
                 <>
