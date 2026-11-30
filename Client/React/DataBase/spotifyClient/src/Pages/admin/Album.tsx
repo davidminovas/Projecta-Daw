@@ -130,17 +130,17 @@ const AlbumView = () => {
             <h1>Àlbum</h1>
             <button type="button" onClick={() => {
                 setEditingAlbum(null);
-
+                setAddingTrackToAlbum(null);
                 setShowForm(true);
                 setError("");
-
+                setMessage("");
             }}>Add</button>
             <button type="button" onClick={() => setReloadKey(key => key + 1)}>
                 Actualitza llista
             </button>
 
             {error && <p role="alert">{error}</p>}
-
+            {message && <p role="status">{message}</p>}
 
             {showAlbums && albums.length === 0 && <p>No hi ha àlbums per mostrar.</p>}
 
@@ -151,18 +151,27 @@ const AlbumView = () => {
                             {album.title} — {album.date.slice(0, 10)}
                             <button type="button" onClick={() => {
                                 setEditingAlbum(album);
-
+                                setAddingTrackToAlbum(null);
                                 setShowAlbums(false);
                                 setShowForm(true);
                                 setError("");
-
+                                setMessage("");
                             }}>
                                 Edit
                             </button>
                             <button type="button" onClick={() => deleteAlbum(album.id)}>
                                 Delete
                             </button>
-
+                            <button type="button" onClick={() => {
+                                setAddingTrackToAlbum(album);
+                                setEditingAlbum(null);
+                                setShowAlbums(false);
+                                setShowForm(false);
+                                setError("");
+                                setMessage("");
+                            }}>
+                                Afegir cançó
+                            </button>
                         </li>
                     ))}
                 </ul>
