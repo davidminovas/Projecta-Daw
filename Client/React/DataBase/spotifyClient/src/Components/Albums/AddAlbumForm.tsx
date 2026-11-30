@@ -1,4 +1,5 @@
 import { useEffect, useState, type SubmitEvent } from "react";
+import type { AlbumCreate } from "../../APIManagement/Album/Interfaces/AlbumCreate";
 import type { GetArtist } from "../../APIManagement/Artist/interfices/Artist";
 import { ENV } from "../../config/env";
 import type { AddAlbumFormProps } from "./Types/AddAlbumFormProps";
@@ -23,10 +24,21 @@ const AddAlbumForm = (props: AddAlbumFormProps) => {
         void loadArtists();
     }, []);
 
+    async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        const album: AlbumCreate = {
+            title: String(data.get("title") ?? "").trim(),
+            artist_id: String(data.get("artist_id") ?? "").trim(),
+            date: String(data.get("date") ?? "").trim(),
+        };
+
+        await props.submit(album);
+    }
 
     return (
         <>
-
+           
         </>
     );
 };
