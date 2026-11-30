@@ -1,5 +1,4 @@
 export interface AlbumTrack {
-    id: string;
-    album: string; //FK
-    track: string; //FK
+    album_id: string;
+    track_id: string;
 }
