@@ -79,6 +79,23 @@ const AlbumView = () => {
         }
     }
 
+    async function deleteAlbum(albumId: string) {
+        try {
+            const response = await fetch(`${ENV.API_BASE_URL}/albums/${albumId}`, {
+                method: "DELETE",
+            });
+
+            if (!response.ok) {
+                throw new Error(`No s'ha pogut eliminar l'àlbum (${response.status})`);
+            }
+
+            setError("");
+            setReloadKey(key => key + 1);
+        } catch (error) {
+            setError(error instanceof Error ? error.message : "Error inesperat");
+        }
+    }
+
     return (
         <main>
             <h1>Àlbum</h1>
@@ -107,6 +124,9 @@ const AlbumView = () => {
                                 setError("");
                             }}>
                                 Edit
+                            </button>
+                            <button type="button" onClick={() => deleteAlbum(album.id)}>
+                                Delete
                             </button>
                         </li>
                     ))}
