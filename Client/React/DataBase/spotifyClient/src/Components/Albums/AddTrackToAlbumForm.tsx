@@ -24,7 +24,10 @@ const AddTrackToAlbumForm = (props: AddTrackToAlbumFormProps) => {
         void loadTracks();
     }, []);
 
-
+    async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+        event.preventDefault();
+        await props.submit(selectedTrack);
+    }
 
     return (
 
