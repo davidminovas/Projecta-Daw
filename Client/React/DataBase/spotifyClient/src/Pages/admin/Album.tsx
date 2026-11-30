@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { AlbumCreate } from "../../APIManagement/Album/Interfaces/AlbumCreate";
 import AddAlbumForm from "../../Components/Albums/AddAlbumForm";
 import { ENV } from "../../config/env";
@@ -9,20 +9,34 @@ const AlbumView = () => {
     const [showAlbums, setShowAlbums] = useState(false);
     const [albums, setAlbums] = useState<Album[]>([]);
     const [error, setError] = useState("");
+    const [reloadKey, setReloadKey] = useState(0);
 
-    async function loadAlbums() {
-        try {
-            const response = await fetch(`${ENV.API_BASE_URL}/albums`);
-            if (!response.ok) throw new Error("No s'han pogut carregar els àlbums");
+    useEffect(() => {
+        let isMounted = true;
 
-            const list: Album[] = await response.json();
-            setAlbums(list);
-            setShowAlbums(true);
-            setError("");
-        } catch (error) {
-            setError(error instanceof Error ? error.message : "Error inesperat");
+        async function loadAlbums() {
+            try {
+                const response = await fetch(`${ENV.API_BASE_URL}/albums`);
+                if (!response.ok) throw new Error("No s'han pogut carregar els àlbums");
+
+                const list: Album[] = await response.json();
+                if (isMounted) {
+                    setAlbums(list);
+                    setShowAlbums(true);
+                    setError("");
+                }
+            } catch (error) {
+                if (isMounted) {
+                    setError(error instanceof Error ? error.message : "Error inesperat");
+                }
+            }
         }
-    }
+
+        void loadAlbums();
+        return () => {
+            isMounted = false;
+        };
+    }, [reloadKey]);
 
     async function saveAlbum(album: AlbumCreate) {
         try {
@@ -36,7 +50,7 @@ const AlbumView = () => {
 
             setShowForm(false);
             setError("");
-            if (showAlbums) await loadAlbums();
+            setReloadKey(key => key + 1);
         } catch (error) {
             setError(error instanceof Error ? error.message : "Error inesperat");
         }
@@ -49,11 +63,15 @@ const AlbumView = () => {
                 setShowForm(true);
                 setError("");
             }}>Add</button>
-            <button type="button" onClick={loadAlbums}>Llista</button>
+            <button type="button" onClick={() => setReloadKey(key => key + 1)}>
+                Actualitza llista
+            </button>
 
             {error && <p role="alert">{error}</p>}
 
-            {showAlbums && (
+            {showAlbums && albums.length === 0 && <p>No hi ha àlbums per mostrar.</p>}
+
+            {showAlbums && albums.length > 0 && (
                 <ul>
                     {albums.map(album => (
                         <li key={album.id}>
