@@ -6,6 +6,7 @@ import type { AddAlbumFormProps } from "./Types/AddAlbumFormProps";
 
 const AddAlbumForm = (props: AddAlbumFormProps) => {
     const [artists, setArtists] = useState<GetArtist[]>([]);
+    const [selectedArtist, setSelectedArtist] = useState(props.album?.artist_id ?? "");
     const [artistError, setArtistError] = useState("");
 
     useEffect(() => {
@@ -65,7 +66,8 @@ const AddAlbumForm = (props: AddAlbumFormProps) => {
                     <label>
                         Artista: <select
                             name="artist_id"
-                            defaultValue={props.album?.artist_id ?? ""}
+                            value={selectedArtist}
+                            onChange={event => setSelectedArtist(event.currentTarget.value)}
                             required
                             disabled={artists.length === 0}
                         >

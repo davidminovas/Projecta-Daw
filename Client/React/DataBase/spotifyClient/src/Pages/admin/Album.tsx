@@ -8,6 +8,7 @@ const AlbumView = () => {
     const [showForm, setShowForm] = useState(false);
     const [showAlbums, setShowAlbums] = useState(false);
     const [albums, setAlbums] = useState<Album[]>([]);
+    const [editingAlbum, setEditingAlbum] = useState<Album | null>(null);
     const [error, setError] = useState("");
     const [reloadKey, setReloadKey] = useState(0);
 
@@ -40,8 +41,12 @@ const AlbumView = () => {
 
     async function saveAlbum(album: AlbumCreate) {
         try {
-            const response = await fetch(`${ENV.API_BASE_URL}/albums`, {
-                method: "POST",
+            const isEditing = editingAlbum !== null;
+            const url = isEditing
+                ? `${ENV.API_BASE_URL}/albums/${editingAlbum.id}`
+                : `${ENV.API_BASE_URL}/albums`;
+            const response = await fetch(url, {
+                method: isEditing ? "PUT" : "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(album),
             });
@@ -60,10 +65,13 @@ const AlbumView = () => {
                     }
                 }
 
-                throw new Error(`No s'ha pogut afegir l'àlbum (${response.status})`);
+                throw new Error(
+                    `${isEditing ? "No s'ha pogut modificar" : "No s'ha pogut afegir"} l'àlbum (${response.status})`
+                );
             }
 
             setShowForm(false);
+            setEditingAlbum(null);
             setError("");
             setReloadKey(key => key + 1);
         } catch (error) {
@@ -75,6 +83,7 @@ const AlbumView = () => {
         <main>
             <h1>Àlbum</h1>
             <button type="button" onClick={() => {
+                setEditingAlbum(null);
                 setShowForm(true);
                 setError("");
             }}>Add</button>
@@ -91,6 +100,14 @@ const AlbumView = () => {
                     {albums.map(album => (
                         <li key={album.id}>
                             {album.title} — {album.date.slice(0, 10)}
+                            <button type="button" onClick={() => {
+                                setEditingAlbum(album);
+                                setShowAlbums(false);
+                                setShowForm(true);
+                                setError("");
+                            }}>
+                                Edit
+                            </button>
                         </li>
                     ))}
                 </ul>
@@ -98,8 +115,12 @@ const AlbumView = () => {
 
             {showForm && (
                 <>
-                    <AddAlbumForm submit={saveAlbum} />
-                    <button type="button" onClick={() => setShowForm(false)}>
+                    <AddAlbumForm album={editingAlbum ?? undefined} submit={saveAlbum} />
+                    <button type="button" onClick={() => {
+                        setShowForm(false);
+                        setEditingAlbum(null);
+                        setShowAlbums(true);
+                    }}>
                         Cancel·la
                     </button>
                 </>
