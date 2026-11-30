@@ -8,6 +8,7 @@ import Menu from './Components/PageEstrocture/menu/Menu';
 import type { User } from './Model/User';
 import Song from './Pages/admin/Song';
 import ArtistView from './Pages/admin/Artist';
+import AlbumView from './Pages/admin/Album';
 
 
 
@@ -34,7 +35,7 @@ function App() {
         <Route path="/Play" element={<Play />} />
         <Route path="/Song" element={<Song />} />
         <Route path="/Artist" element={<ArtistView />} />
-        <Route path="/Album" />
+        <Route path="/Album" element={<AlbumView />} />
       </Routes>
     </BrowserRouter>
   )
