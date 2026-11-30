@@ -82,10 +82,10 @@ const ArtistView = () => {
 
 
         try {
-            const response = await fetch(`${ENV.API_BASE_URL}/tracks/${trackId}`, {
+            const response = await fetch(`${ENV.API_BASE_URL}/artists/${trackId}`, {
                 method: "DELETE",
             });
-            if (!response.ok) throw new Error("No s'ha pogut eliminar la cançó");
+            if (!response.ok) throw new Error("No s'ha pogut eliminar l'artista");
 
             await loadArtist();
         } catch (error) {

@@ -74,7 +74,7 @@ export async function substitArtist(artist: Artist, idArtist: string): Promise<P
 
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
-    const queryText: string = `UPDATE Artis 
+    const queryText: string = `UPDATE Artist
         SET name = @realName, pseudonym = @artist, country_id = @country
         WHERE id = @id`;
 
