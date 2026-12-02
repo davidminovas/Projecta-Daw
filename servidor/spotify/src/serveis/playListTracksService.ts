@@ -2,7 +2,7 @@
 import { CreateSuccessService } from "../interfaces/error/createSucessServide";
 import { ErrorService } from "../interfaces/error/errorService";
 import { PlayListTracksBd } from "../interfaces/playListTrack/playListTrackBD";
-import { PlayListTrack } from "../interfaces/playListTrack/playListTracks";
+import { PlayListTrackCreate } from "../interfaces/playListTrack/playListTracks";
 import { TrackBD } from "../interfaces/track/trackBD";
 import { isValidPlayListTrack } from "../validators/playListTrackValidator";
 import { DeletSuccessService } from "../interfaces/error/deletSuccessServes";
@@ -41,23 +41,27 @@ export async function getAllPlayListTracks(playlistId: string): Promise<PlayList
 
 }
 
-export async function createPlayListTrack(playListTracks: PlayListTrack): Promise<CreateSuccessService | ErrorService> {
+export async function createPlayListTrack(playListTracks: PlayListTrackCreate): Promise<CreateSuccessService | ErrorService> {
 
-
-    if (!isValidPlayListTrack(playListTracks)) {
+    if (!await isValidPlayListTrack(playListTracks)) {
         return { success: false, code: 400, message: "Invalid data" };
     }
 
-
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
-    const queryText: string = `INSERT INTO PlaylistTracks(id,playlist_id,track_id) 
-        VALUES(@id,@email,@country_id)`;
 
+    request.input("playlist_id", sql.UniqueIdentifier, playListTracks.playlist_id);
+    request.input("track_id", sql.UniqueIdentifier, playListTracks.track_id);
 
-    request.input("id", sql.UniqueIdentifier, playListTracks.id);
-    request.input("playlist_id", sql.UniqueIdentifier, playListTracks.playList);
-    request.input("track_id", sql.UniqueIdentifier, playListTracks.track);
+    const existing: IResult<PlayListTracksBd> = await request.query(
+        `SELECT id FROM PlaylistTracks WHERE playlist_id = @playlist_id AND track_id = @track_id`
+    );
+    if (existing.recordset.length > 0) {
+        return { success: false, code: 409, message: "La cançó ja forma part d'aquesta playlist" };
+    }
+
+    const queryText: string = `INSERT INTO PlaylistTracks(playlist_id, track_id)
+        VALUES(@playlist_id, @track_id)`;
 
     const result: IResult<number> = await request.query(queryText);
 
