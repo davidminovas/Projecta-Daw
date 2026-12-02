@@ -5,6 +5,7 @@ import { ENV } from "../../config/env";
 const PlayListAdmin = () => {
     const [playlists, setPlaylists] = useState<GETPlaylist[]>([]);
     const [loading, setLoading] = useState(true);
+    const [deletingPlaylistId, setDeletingPlaylistId] = useState<string | null>(null);
     const [error, setError] = useState("");
 
     useEffect(() => {
@@ -35,7 +36,27 @@ const PlayListAdmin = () => {
         };
     }, []);
 
+    async function deletePlaylist(playlist: GETPlaylist) {
+        if (!window.confirm(`Vols eliminar la playlist "${playlist.title}"?`)) return;
 
+        setDeletingPlaylistId(playlist.id);
+        setError("");
+
+        try {
+            const response = await fetch(`${ENV.API_BASE_URL}/playList/${playlist.id}`, {
+                method: "DELETE",
+            });
+            if (!response.ok) {
+                throw new Error(`No s'ha pogut eliminar la playlist (${response.status})`);
+            }
+
+            setPlaylists(current => current.filter(item => item.id !== playlist.id));
+        } catch (error) {
+            setError(error instanceof Error ? error.message : "Error inesperat");
+        } finally {
+            setDeletingPlaylistId(null);
+        }
+    }
 
     return (
 
