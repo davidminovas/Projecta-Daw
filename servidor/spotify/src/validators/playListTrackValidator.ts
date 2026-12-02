@@ -1,37 +1,21 @@
-import { PlayLists } from "../interfaces/data/playList/playLists";
-import { tracks } from "../interfaces/data/track/tracks";
-import { PlayListBd } from "../interfaces/playList/playListBD";
-import { MAXTRACK } from "../interfaces/playListTrack/playListTrackConst";
-import { PlayListTrack } from "../interfaces/playListTrack/playListTracks";
-import { TrackBD } from "../interfaces/track/trackBD";
+import { PlayListTrackCreate } from "../interfaces/playListTrack/playListTracks";
+import { getPlaylistById } from "../serveis/playListService";
+import { getTrackById } from "../serveis/trackService";
 
-export function isValidPlayListTrack(playListTracks: PlayListTrack): boolean {
-
-
-    if (playListTracks.track === null || playListTracks.playList === null) {
+export async function isValidPlayListTrack(playListTracks: PlayListTrackCreate): Promise<boolean> {
+    if (
+        !playListTracks ||
+        typeof playListTracks.playlist_id !== "string" ||
+        typeof playListTracks.track_id !== "string" ||
+        !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(playListTracks.playlist_id) ||
+        !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(playListTracks.track_id)
+    ) {
         return false;
     }
-    const longTrack: number = playListTracks.track.trim().replace(/\s+/g, " ").length;
 
-
-    if (longTrack === 0 || longTrack > MAXTRACK) { return false }
-
-
-   const playListOk: PlayListBd | undefined = PlayLists.find(
-       (c: PlayListBd) => {
-               return c.id === playListTracks.playList
-           }
-    );
-    
-    const TrackOk: TrackBD | undefined = tracks.find(
-        (c: TrackBD) => {
-            return c.id === playListTracks.track
-        }
-    );
-   
-    if (!playListOk || !TrackOk) {
-           return false;
-    }
-    
-       return true;
+    const [playlist, track] = await Promise.all([
+        getPlaylistById(playListTracks.playlist_id),
+        getTrackById(playListTracks.track_id),
+    ]);
+    return playlist.success && track.success;
 }
