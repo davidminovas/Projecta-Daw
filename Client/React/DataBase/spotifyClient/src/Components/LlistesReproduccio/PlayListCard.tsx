@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { ENV } from "../../config/env";
 import type { GetTrack } from "../../APIManagement/Tracks/Interfaces/Track";
+import AddTrackToPlaylistForm from "./AddTrackToPlaylistForm";
 import type { PlaylistCardProps } from "./Types/PlayListCardProps";
 
 interface PlaylistTrack {
@@ -22,12 +23,7 @@ const PlaylistCard = ({ playlists }: PlaylistCardProps) => {
     const [removingRelationId, setRemovingRelationId] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
 
-    async function showTracks(playlistId: string) {
-        if (selectedPlaylistId === playlistId) {
-            setSelectedPlaylistId(null);
-            return;
-        }
-
+    async function loadPlaylistTracks(playlistId: string) {
         setLoadingPlaylistId(playlistId);
         setSelectedPlaylistId(null);
         setError(null);
@@ -61,6 +57,15 @@ const PlaylistCard = ({ playlists }: PlaylistCardProps) => {
         } finally {
             setLoadingPlaylistId(null);
         }
+    }
+
+    async function showTracks(playlistId: string) {
+        if (selectedPlaylistId === playlistId) {
+            setSelectedPlaylistId(null);
+            return;
+        }
+
+        await loadPlaylistTracks(playlistId);
     }
 
     async function removeTrack(relationId: string) {
