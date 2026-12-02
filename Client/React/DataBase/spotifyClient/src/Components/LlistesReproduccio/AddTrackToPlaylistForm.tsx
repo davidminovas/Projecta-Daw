@@ -30,7 +30,7 @@ const AddTrackToPlaylistForm = (props: AddTrackToPlaylistFormProps) => {
     }
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form className="playlist-card__add-form" onSubmit={handleSubmit}>
             <label>
                 Cançó: <select
                     name="track_id"

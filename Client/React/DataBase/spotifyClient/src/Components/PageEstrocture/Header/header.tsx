@@ -9,7 +9,7 @@ const Header = ({
     date,
     onRefreshDate
 }: HeaderProps) => (
-    <header>
+    <header className="app-header">
         <h1>Spotify</h1>
         <p>Usuari: {userName}</p>
         <p>Data i hora: {date}</p>

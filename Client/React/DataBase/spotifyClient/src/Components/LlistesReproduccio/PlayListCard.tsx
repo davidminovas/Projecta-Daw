@@ -4,6 +4,7 @@ import { ENV } from "../../config/env";
 import type { GetTrack } from "../../APIManagement/Tracks/Interfaces/Track";
 import AddTrackToPlaylistForm from "./AddTrackToPlaylistForm";
 import type { PlaylistCardProps } from "./Types/PlayListCardProps";
+import "./PlayListCard.css";
 
 interface PlaylistTrack {
     id: string;
@@ -117,30 +118,34 @@ const PlaylistCard = ({ playlists }: PlaylistCardProps) => {
     }
 
     return (
-        <section>
-            <h2>Playlists</h2>
+        <section className="playlist-card">
+            <h2 className="playlist-card__heading">Les meves playlists</h2>
             {playlists.map((playlist) => (
-                <article key={playlist.id}>
-                    <h3>{playlist.title}</h3>
-                    <button
-                        type="button"
-                        disabled={loadingPlaylistId !== null}
-                        onClick={() => void showTracks(playlist.id)}
-                    >
-                        {loadingPlaylistId === playlist.id
-                            ? "Carregant..."
-                            : selectedPlaylistId === playlist.id
-                                ? "Amaga les cançons"
-                                : "Mostra les cançons"}
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => setAddingTrackToPlaylistId(current =>
-                            current === playlist.id ? null : playlist.id
-                        )}
-                    >
-                        {addingTrackToPlaylistId === playlist.id ? "Cancel·la" : "Afegeix cançó"}
-                    </button>
+                <article className="playlist-card__item" key={playlist.id}>
+                    <h3 className="playlist-card__title">{playlist.title}</h3>
+                    <div className="playlist-card__actions">
+                        <button
+                            className="playlist-card__button"
+                            type="button"
+                            disabled={loadingPlaylistId !== null}
+                            onClick={() => void showTracks(playlist.id)}
+                        >
+                            {loadingPlaylistId === playlist.id
+                                ? "Carregant..."
+                                : selectedPlaylistId === playlist.id
+                                    ? "Amaga les cançons"
+                                    : "Mostra les cançons"}
+                        </button>
+                        <button
+                            className="playlist-card__button playlist-card__button--secondary"
+                            type="button"
+                            onClick={() => setAddingTrackToPlaylistId(current =>
+                                current === playlist.id ? null : playlist.id
+                            )}
+                        >
+                            {addingTrackToPlaylistId === playlist.id ? "Cancel·la" : "Afegeix cançó"}
+                        </button>
+                    </div>
                     {addingTrackToPlaylistId === playlist.id && (
                         <AddTrackToPlaylistForm
                             submit={trackId => addTrack(playlist.id, trackId)}
@@ -149,11 +154,14 @@ const PlaylistCard = ({ playlists }: PlaylistCardProps) => {
                     {selectedPlaylistId === playlist.id && (
                         tracks.length > 0
                             ? (
-                                <ul>
+                                <ul className="playlist-card__tracks">
                                     {tracks.map(({ relationId, track }) => (
-                                        <li key={relationId}>
-                                            {track.title} — {track.artist} ({track.duration})
+                                        <li className="playlist-card__track" key={relationId}>
+                                            <span>
+                                                {track.title} — {track.artist} ({track.duration})
+                                            </span>
                                             <button
+                                                className="playlist-card__button playlist-card__button--remove"
                                                 type="button"
                                                 disabled={removingRelationId !== null}
                                                 onClick={() => void removeTrack(relationId)}
@@ -168,7 +176,7 @@ const PlaylistCard = ({ playlists }: PlaylistCardProps) => {
                     )}
                 </article>
             ))}
-            {error && <p role="alert">{error}</p>}
+            {error && <p className="playlist-card__error" role="alert">{error}</p>}
         </section>
     );
 };

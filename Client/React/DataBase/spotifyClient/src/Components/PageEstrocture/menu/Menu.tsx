@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import "./Menu.css";
 
 const Menu = () => {
     const [section, setSection] = useState<"user" | "admin" | null>(null);
 
     return (
-        <>
-            <nav aria-label="Selecció d'àrea">
+        <div className="area-menu">
+            <nav className="area-menu__selector" aria-label="Selecció d'àrea">
                 <button
                     type="button"
+                    className="area-menu__option"
                     aria-pressed={section === "user"}
                     onClick={() => setSection("user")}
                 >
@@ -16,6 +18,7 @@ const Menu = () => {
                 </button>
                 <button
                     type="button"
+                    className="area-menu__option"
                     aria-pressed={section === "admin"}
                     onClick={() => setSection("admin")}
                 >
@@ -23,21 +26,21 @@ const Menu = () => {
                 </button>
             </nav>
             {section === "user" && (
-                <nav aria-label="Secció d'usuari">
-                    <Link to="/Play">Reproducció</Link>
-                    <Link to="/Profile">Perfil</Link>
+                <nav className="area-menu__links" aria-label="Secció d'usuari">
+                    <Link className="area-menu__link" to="/Play">Reproducció</Link>
+                    <Link className="area-menu__link" to="/Profile">Perfil</Link>
                 </nav>
             )}
             {section === "admin" && (
-                <nav aria-label="Secció d'administració">
-                    <Link to="/Song">Cançons</Link>
-                    <Link to="/Artist">Artistes</Link>
-                    <Link to="/Album">Àlbums</Link>
-                    <Link to="/PlayListAdmin">Playlists</Link>
-                    <Link to="/HistoryAdmin">Historial</Link>
+                <nav className="area-menu__links" aria-label="Secció d'administració">
+                    <Link className="area-menu__link" to="/Song">Cançons</Link>
+                    <Link className="area-menu__link" to="/Artist">Artistes</Link>
+                    <Link className="area-menu__link" to="/Album">Àlbums</Link>
+                    <Link className="area-menu__link" to="/PlayListAdmin">Playlists</Link>
+                    <Link className="area-menu__link" to="/HistoryAdmin">Historial</Link>
                 </nav>
             )}
-        </>
+        </div>
     );
 };
 
