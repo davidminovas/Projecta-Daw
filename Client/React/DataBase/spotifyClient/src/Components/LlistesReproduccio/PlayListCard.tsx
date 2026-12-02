@@ -63,6 +63,28 @@ const PlaylistCard = ({ playlists }: PlaylistCardProps) => {
         }
     }
 
+    async function removeTrack(relationId: string) {
+        setRemovingRelationId(relationId);
+        setError(null);
+
+        try {
+            const response = await fetch(`${ENV.API_BASE_URL}/playListTracks/${relationId}`, {
+                method: "DELETE",
+            });
+            if (!response.ok) {
+                throw new Error("No s'ha pogut treure la cançó de la playlist.");
+            }
+
+            setTracks(current => current.filter(item => item.relationId !== relationId));
+        } catch (caught: unknown) {
+            setError(caught instanceof Error
+                ? caught.message
+                : "Error traient la cançó de la playlist.");
+        } finally {
+            setRemovingRelationId(null);
+        }
+    }
+
     return (
         <section>
             <h2>Playlists</h2>
