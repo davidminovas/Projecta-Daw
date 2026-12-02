@@ -69,6 +69,31 @@ const PlaylistCard = ({ playlists }: PlaylistCardProps) => {
         await loadPlaylistTracks(playlistId);
     }
 
+    async function addTrack(playlistId: string, trackId: string) {
+        setError(null);
+
+        try {
+            const response = await fetch(`${ENV.API_BASE_URL}/playListTracks`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    playlist_id: playlistId,
+                    track_id: trackId,
+                }),
+            });
+            if (!response.ok) {
+                throw new Error(`No s'ha pogut afegir la cançó (${response.status})`);
+            }
+
+            setAddingTrackToPlaylistId(null);
+            await loadPlaylistTracks(playlistId);
+        } catch (caught: unknown) {
+            setError(caught instanceof Error
+                ? caught.message
+                : "Error afegint la cançó a la playlist.");
+        }
+    }
+
     async function removeTrack(relationId: string) {
         setRemovingRelationId(relationId);
         setError(null);
