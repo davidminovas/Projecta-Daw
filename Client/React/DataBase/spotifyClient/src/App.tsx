@@ -10,6 +10,7 @@ import Song from './Pages/admin/Song';
 import ArtistView from './Pages/admin/Artist';
 import AlbumView from './Pages/admin/Album';
 import PlayListAdmin from './Pages/admin/PlayListAdmin';
+import HistoryAdmin from './Pages/admin/HistoryAdmin';
 
 
 
@@ -38,6 +39,7 @@ function App() {
         <Route path="/Artist" element={<ArtistView />} />
         <Route path="/Album" element={<AlbumView />} />
         <Route path="/PlayListAdmin" element={<PlayListAdmin />} />
+        <Route path="/HistoryAdmin" element={<HistoryAdmin />} />
       </Routes>
     </BrowserRouter>
   )
