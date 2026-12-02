@@ -5,6 +5,7 @@ import type { AddTrackToPlaylistFormProps } from "./Types/AddTrackToPlaylistForm
 
 const AddTrackToPlaylistForm = (props: AddTrackToPlaylistFormProps) => {
     const [tracks, setTracks] = useState<GetTrack[]>([]);
+    const [selectedTrack, setSelectedTrack] = useState("");
     const [error, setError] = useState("");
 
     useEffect(() => {
@@ -23,6 +24,10 @@ const AddTrackToPlaylistForm = (props: AddTrackToPlaylistFormProps) => {
         void loadTracks();
     }, []);
 
+    async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+        event.preventDefault();
+        await props.submit(selectedTrack);
+    }
 
     return (
        
