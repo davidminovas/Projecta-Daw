@@ -28,17 +28,17 @@ const Play = () => {
 
     let [hasPlayed, setHasPlayed] = useState(false);
 
-    const [track, setTrack] = useState<trackView>(
-        {
-            ...tracks[(Math.floor(Math.random() * tracks.length))],
-            totalReproduction: Math.floor(Math.random() * 1000),
-            likes: {
-                like: true,
-                totalLikes: 100
-
-            }
-        }
-    );
+    const [track, setTrack] = useState<trackView>({
+        id: "",
+        title: "",
+        artist: "",
+        duration: 0,
+        totalReproduction: 0,
+        likes: {
+            like: false,
+            totalLikes: 0,
+        },
+    });
 
     async function chargeTrack() {
         const resposta = await fetch(`${ENV.API_BASE_URL}/tracks`);
@@ -91,6 +91,10 @@ const Play = () => {
 
 
     async function incrementReproduction() {
+        if (!track.id) {
+            return false;
+        }
+
         const tr = (prev: trackView): trackView => {
             return {
                 ...prev,
@@ -100,10 +104,10 @@ const Play = () => {
         setTrack(tr);
         const newHistory: AddHistory = {
             user: "51D218C1-5256-481A-A641-709221519F98",
-            track: tracks[1].id
+            track: track.id
         }
         const response: Response = await fetch(
-            'http://localhost:3000/tracks/user/history',
+            `${ENV.API_BASE_URL}/tracks/user/history`,
             {
                 method: "POST",
                 headers: {
@@ -248,14 +252,16 @@ const Play = () => {
                 }
 
 
-                <SongCard trackInfo={track} play={() => {
-                    incrementReproduction();
-                    setReproduction(prev => ({
-                        ...prev,
-                        title: track.title,
-                    }));
-                    setHasPlayed(prev => !prev);
-                }} like={() => gestionarLikes()} reset={() => handelClickReset()} second={timeSecond} minut={timeMinu} />
+                {track.id && (
+                    <SongCard trackInfo={track} play={() => {
+                        incrementReproduction();
+                        setReproduction(prev => ({
+                            ...prev,
+                            title: track.title,
+                        }));
+                        setHasPlayed(prev => !prev);
+                    }} like={() => gestionarLikes()} reset={() => handelClickReset()} second={timeSecond} minut={timeMinu} />
+                )}
                 <hr />
                 <ReproductionCard reproductionInfo={reproduction} augment={() => incrementVolumSong()} disminuir={() => disminucioVolumSong()} hasPlayed={hasPlayed} stop={() => stopSong()} />
             </main>
