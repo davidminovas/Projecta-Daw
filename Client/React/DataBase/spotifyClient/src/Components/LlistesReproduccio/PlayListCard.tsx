@@ -21,6 +21,7 @@ const PlaylistCard = ({ playlists }: PlaylistCardProps) => {
     const [tracks, setTracks] = useState<PlaylistTrackView[]>([]);
     const [loadingPlaylistId, setLoadingPlaylistId] = useState<string | null>(null);
     const [removingRelationId, setRemovingRelationId] = useState<string | null>(null);
+    const [addingTrackToPlaylistId, setAddingTrackToPlaylistId] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
 
     async function loadPlaylistTracks(playlistId: string) {
@@ -107,6 +108,19 @@ const PlaylistCard = ({ playlists }: PlaylistCardProps) => {
                                 ? "Amaga les cançons"
                                 : "Mostra les cançons"}
                     </button>
+                    <button
+                        type="button"
+                        onClick={() => setAddingTrackToPlaylistId(current =>
+                            current === playlist.id ? null : playlist.id
+                        )}
+                    >
+                        {addingTrackToPlaylistId === playlist.id ? "Cancel·la" : "Afegeix cançó"}
+                    </button>
+                    {addingTrackToPlaylistId === playlist.id && (
+                        <AddTrackToPlaylistForm
+                            submit={trackId => addTrack(playlist.id, trackId)}
+                        />
+                    )}
                     {selectedPlaylistId === playlist.id && (
                         tracks.length > 0
                             ? (
