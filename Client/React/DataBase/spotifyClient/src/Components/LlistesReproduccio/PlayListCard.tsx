@@ -111,7 +111,7 @@ const PlaylistCard = ({ playlists }: PlaylistCardProps) => {
                                             {track.title} — {track.artist} ({track.duration})
                                             <button
                                                 type="button"
-                                                disabled={removingRelationId === relationId}
+                                                disabled={removingRelationId !== null}
                                                 onClick={() => void removeTrack(relationId)}
                                             >
                                                 Treu de la playlist
