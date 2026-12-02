@@ -30,7 +30,26 @@ const AddTrackToPlaylistForm = (props: AddTrackToPlaylistFormProps) => {
     }
 
     return (
-       
+        <form onSubmit={handleSubmit}>
+            <label>
+                Cançó: <select
+                    name="track_id"
+                    value={selectedTrack}
+                    onChange={event => setSelectedTrack(event.currentTarget.value)}
+                    required
+                    disabled={tracks.length === 0}
+                >
+                    <option value="" disabled>Tria una cançó</option>
+                    {tracks.map(track => (
+                        <option key={track.id} value={track.id}>
+                            {track.title} — {track.artist}
+                        </option>
+                    ))}
+                </select>
+            </label>
+            {error && <p role="alert">{error}</p>}
+            <button type="submit" disabled={tracks.length === 0}>Afegeix</button>
+        </form>
     );
 };
 
