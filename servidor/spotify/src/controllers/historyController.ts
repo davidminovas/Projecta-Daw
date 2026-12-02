@@ -2,8 +2,14 @@ import { Historys } from "../interfaces/data/history/historys";
 import { CreateSuccessService } from "../interfaces/error/createSucessServide";
 import { ErrorService } from "../interfaces/error/errorService";
 import { HistoryBD } from "../interfaces/history/historyBD";
-import { createHistory, getHistoryById } from "../serveis/histroyService";
+import { HistoryView } from "../interfaces/history/historyView";
+import { createHistory, getAllHistory, getHistoryById } from "../serveis/histroyService";
 import { Request, Response } from "express";
+
+export async function getAllHistoryController(_req: Request, res: Response): Promise<Response> {
+    const history: HistoryView[] = await getAllHistory();
+    return res.status(200).json(history);
+}
 
 export function getHistoryByIdController(req: Request, res: Response): Response {
     const findHistory: HistoryBD | undefined = getHistoryById(req.params.id as string)
