@@ -36,7 +36,34 @@ const HistoryAdmin = () => {
     }, []);
 
     return (
-
+        <main>
+            <h1>Historial global de reproduccions</h1>
+            {error && <p role="alert">{error}</p>}
+            {loading && <p>Carregant historial...</p>}
+            {!loading && history.length === 0 && !error && <p>No hi ha reproduccions a l'historial.</p>}
+            {!loading && history.length > 0 && (
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Usuari</th>
+                            <th>Cançó</th>
+                            <th>Artista</th>
+                            <th>Data</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {history.map(record => (
+                            <tr key={record.id}>
+                                <td>{record.email}</td>
+                                <td>{record.track_title}</td>
+                                <td>{record.artist}</td>
+                                <td>{new Date(record.date).toLocaleString("ca-ES")}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            )}
+        </main>
     );
 };
 
