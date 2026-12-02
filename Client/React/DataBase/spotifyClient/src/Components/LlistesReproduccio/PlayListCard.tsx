@@ -104,6 +104,23 @@ const PlaylistCard = ({ playlists }: PlaylistCardProps) => {
                     </button>
                     {selectedPlaylistId === playlist.id && (
                         tracks.length > 0
+                            ? (
+                                <ul>
+                                    {tracks.map(({ relationId, track }) => (
+                                        <li key={relationId}>
+                                            {track.title} — {track.artist} ({track.duration})
+                                            <button
+                                                type="button"
+                                                disabled={removingRelationId === relationId}
+                                                onClick={() => void removeTrack(relationId)}
+                                            >
+                                                Treu de la playlist
+                                            </button>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )
+                            : <p>Aquesta llista no té cançons.</p>
                     )}
                 </article>
             ))}
