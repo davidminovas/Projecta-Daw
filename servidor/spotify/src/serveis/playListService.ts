@@ -120,27 +120,33 @@ export async function putPlaylist(playlist: PlayListBd, id: string | string[]): 
 
 
 export async function deletePlaylist(id: string | string[]): Promise<DeletSuccessService | ErrorService> {
-
-
     const pool: ConnectionPool = await getConnection();
-    const request: sql.Request = pool.request();
+    const transaction = new sql.Transaction(pool);
+    await transaction.begin();
 
+    try {
+        const request: sql.Request = new sql.Request(transaction);
+        request.input("id", sql.UniqueIdentifier, id);
 
-    const queryText: string = `Delete from Playlist Where Playlist.id = @id;
-    request.input("id", sql.UniqueIdentifier, id)`;
+        await request.query(`DELETE FROM PlaylistTracks WHERE playlist_id = @id`);
+        const result: IResult<PlayListBd> = await request.query(
+            `DELETE FROM Playlist WHERE id = @id`
+        );
 
-
-    const result: IResult<PlayListBd> = await request.query(queryText);
-
-
-    if (result.rowsAffected[0] === 0) {
-        return {
-            success: false,
-            code: 404,
-            message: "Playlist not found."
+        if (result.rowsAffected[0] === 0) {
+            await transaction.rollback();
+            return {
+                success: false,
+                code: 404,
+                message: "Playlist not found."
+            };
         }
-    }
 
+        await transaction.commit();
+    } catch (error) {
+        await transaction.rollback();
+        throw error;
+    }
 
     return {
         success: true,
