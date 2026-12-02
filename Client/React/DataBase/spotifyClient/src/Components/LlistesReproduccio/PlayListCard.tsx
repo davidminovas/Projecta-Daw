@@ -2,18 +2,24 @@
 import { useState } from "react";
 import { ENV } from "../../config/env";
 import type { GetTrack } from "../../APIManagement/Tracks/Interfaces/Track";
-import ListSongs from "../Songs/listSong";
 import type { PlaylistCardProps } from "./Types/PlayListCardProps";
 
 interface PlaylistTrack {
+    id: string;
     playlist_id: string;
     track_id: string;
 }
 
+interface PlaylistTrackView {
+    relationId: string;
+    track: GetTrack;
+}
+
 const PlaylistCard = ({ playlists }: PlaylistCardProps) => {
     const [selectedPlaylistId, setSelectedPlaylistId] = useState<string | null>(null);
-    const [tracks, setTracks] = useState<GetTrack[]>([]);
+    const [tracks, setTracks] = useState<PlaylistTrackView[]>([]);
     const [loadingPlaylistId, setLoadingPlaylistId] = useState<string | null>(null);
+    const [removingRelationId, setRemovingRelationId] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
 
     async function showTracks(playlistId: string) {
@@ -37,12 +43,14 @@ const PlaylistCard = ({ playlists }: PlaylistCardProps) => {
 
             const relations: PlaylistTrack[] = await relationsResponse.json();
             const allTracks: GetTrack[] = await tracksResponse.json();
-            const trackIds = new Set(
-                relations
-                    .filter(relation => relation.playlist_id.toLowerCase() === playlistId.toLowerCase())
-                    .map(relation => relation.track_id.toLowerCase())
-            );
-            const playlistTracks = allTracks.filter(track => trackIds.has(track.id.toLowerCase()));
+            const playlistTracks: PlaylistTrackView[] = relations
+                .filter(relation => relation.playlist_id.toLowerCase() === playlistId.toLowerCase())
+                .flatMap(relation => {
+                    const track = allTracks.find(
+                        item => item.id.toLowerCase() === relation.track_id.toLowerCase()
+                    );
+                    return track ? [{ relationId: relation.id, track }] : [];
+                });
 
             setTracks(playlistTracks);
             setSelectedPlaylistId(playlistId);
@@ -74,8 +82,6 @@ const PlaylistCard = ({ playlists }: PlaylistCardProps) => {
                     </button>
                     {selectedPlaylistId === playlist.id && (
                         tracks.length > 0
-                            ? <table><tbody><ListSongs tracks={tracks} /></tbody></table>
-                            : <p>Aquesta llista no té cançons.</p>
                     )}
                 </article>
             ))}
