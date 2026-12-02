@@ -9,6 +9,7 @@ import type { User } from './Model/User';
 import Song from './Pages/admin/Song';
 import ArtistView from './Pages/admin/Artist';
 import AlbumView from './Pages/admin/Album';
+import PlayListAdmin from './Pages/admin/PlayListAdmin';
 
 
 
@@ -36,6 +37,7 @@ function App() {
         <Route path="/Song" element={<Song />} />
         <Route path="/Artist" element={<ArtistView />} />
         <Route path="/Album" element={<AlbumView />} />
+        <Route path="/PlayListAdmin" element={<PlayListAdmin />} />
       </Routes>
     </BrowserRouter>
   )
