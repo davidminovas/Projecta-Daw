@@ -4,6 +4,24 @@ import { ENV } from "../../config/env";
 import type { AddTrackToPlaylistFormProps } from "./Types/AddTrackToPlaylistFormProps";
 
 const AddTrackToPlaylistForm = (props: AddTrackToPlaylistFormProps) => {
+    const [tracks, setTracks] = useState<GetTrack[]>([]);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        async function loadTracks() {
+            try {
+                const response = await fetch(`${ENV.API_BASE_URL}/tracks`);
+                if (!response.ok) throw new Error("No s'han pogut carregar les cançons");
+
+                const list: GetTrack[] = await response.json();
+                setTracks(list);
+            } catch (error) {
+                setError(error instanceof Error ? error.message : "Error inesperat");
+            }
+        }
+
+        void loadTracks();
+    }, []);
 
 
     return (
