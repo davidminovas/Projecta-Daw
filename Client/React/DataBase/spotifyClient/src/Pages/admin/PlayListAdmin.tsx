@@ -59,7 +59,28 @@ const PlayListAdmin = () => {
     }
 
     return (
-
+        <main>
+            <h1>Administració de playlists</h1>
+            {error && <p role="alert">{error}</p>}
+            {loading && <p>Carregant playlists...</p>}
+            {!loading && playlists.length === 0 && !error && <p>No hi ha playlists.</p>}
+            {!loading && playlists.length > 0 && (
+                <ul>
+                    {playlists.map(playlist => (
+                        <li key={playlist.id}>
+                            {playlist.title} — Propietari: {playlist.user_id}
+                            <button
+                                type="button"
+                                disabled={deletingPlaylistId !== null}
+                                onClick={() => void deletePlaylist(playlist)}
+                            >
+                                Elimina playlist
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </main>
     );
 };
 
