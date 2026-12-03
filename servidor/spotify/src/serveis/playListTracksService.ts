@@ -28,14 +28,15 @@ export async function getTracksByPlaylistId(playlistId: string): Promise<TrackBD
 }
 
 
-export async function getAllPlayListTracks(playlistId: string): Promise<PlayListTracksBd[]> {
+export async function getAllPlayListTracks(playlistId?: string): Promise<PlayListTracksBd[]> {
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
-    request.input("playlistId", sql.UniqueIdentifier, playlistId);
-
-    const queryText: string = `SELECT id, playlist_id, track_id
-        FROM PlaylistTracks
-        WHERE playlist_id = @playlistId`;
+    const queryText: string = playlistId
+        ? `SELECT id, playlist_id, track_id FROM PlaylistTracks WHERE playlist_id = @playlistId`
+        : `SELECT id, playlist_id, track_id FROM PlaylistTracks`;
+    if (playlistId) {
+        request.input("playlistId", sql.UniqueIdentifier, playlistId);
+    }
     const result: IResult<PlayListTracksBd> = await request.query(queryText);
     return result.recordset;
 
