@@ -1,26 +1,21 @@
-import { CountryBD } from "../interfaces/country/countryBD";
-import { Countrys } from "../interfaces/data/country/dataCountrys";
 import { User } from "../interfaces/user/user";
 import { MAXEMAIL } from "../interfaces/user/userConst";
+import { getCountryById } from "../serveis/countryService";
 
-export function isValidUser(user: User): boolean {
-
-
-    if (user.id === null || user.email === null) {
+export async function isValidUser(user: User): Promise<boolean> {
+    if (
+        !user ||
+        typeof user.id !== "string" ||
+        typeof user.email !== "string" ||
+        typeof user.country !== "string" ||
+        !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(user.id) ||
+        !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(user.country)
+    ) {
         return false;
     }
     const longEmail: number = user.email.trim().replace(/\s+/g, " ").length;
     if (longEmail === 0 || longEmail > MAXEMAIL) { return false }
 
-
-    const CountryOk: CountryBD | undefined = Countrys.find(
-        (c: CountryBD) => {
-            return c.id === user.country
-        }
-    );
-
-    if (!CountryOk) {
-        return false;
-    }
-    return true;
+    const country = await getCountryById(user.country);
+    return country.success;
 }
