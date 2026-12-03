@@ -11,11 +11,11 @@ export async function getAllHistoryController(_req: Request, res: Response): Pro
     return res.status(200).json(history);
 }
 
-export function getHistoryByIdController(req: Request, res: Response): Response {
-    const findHistory: HistoryBD | undefined = getHistoryById(req.params.id as string)
+export async function getHistoryByIdController(req: Request, res: Response): Promise<Response> {
+    const findHistory: HistoryBD | undefined = await getHistoryById(req.params.id as string)
 
-    if (findHistory) {
-        return res.status(404).json({ message: 'Track ${idTrack} not found' })
+    if (!findHistory) {
+        return res.status(404).json({ message: "History not found" });
     }
     return res.status(200).json(findHistory);
 };
