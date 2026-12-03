@@ -62,7 +62,7 @@ export async function createArtist(artist: Artist): Promise<CreateSuccessService
 
 
     const result: IResult<ArtistBD> = await request.query(queryText);
-    return { success: true, code: 200, data: result.rowsAffected[0] };
+    return { success: true, code: 201, data: result.rowsAffected[0] };
 }
 
 export async function substitArtist(artist: Artist, idArtist: string): Promise<PutSuccessService | ErrorService> {
@@ -86,7 +86,9 @@ export async function substitArtist(artist: Artist, idArtist: string): Promise<P
 
 
     const result: IResult<ArtistBD> = await request.query(queryText);
-
+    if (result.rowsAffected[0] === 0) {
+        return { success: false, code: 404, message: "Artist not found" };
+    }
 
     return { success: true, code: 200, data: result.rowsAffected[0] } as PutSuccessService;
 }
