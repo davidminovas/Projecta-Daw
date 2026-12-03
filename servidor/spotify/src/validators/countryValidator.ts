@@ -2,9 +2,7 @@ import { MAXCOUNTRY } from "../interfaces/country/constCountry";
 import { Country } from "../interfaces/country/country";
 
 export function isValidCountry(country: Country): boolean {
-
-
-    if (country.id === null || country.name === null) {
+    if (!country || typeof country.name !== "string") {
         return false;
     }
     const longCountry: number = country.name.trim().replace(/\s+/g, " ").length;
