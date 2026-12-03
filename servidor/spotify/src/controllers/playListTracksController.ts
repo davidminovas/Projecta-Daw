@@ -13,7 +13,10 @@ export async function getPlaylistTracksController(req: Request, res: Response): 
 }
 
 export async function getAllPlayListTrackController(req: Request, res: Response): Promise<Response> {
-    const playlistId = req.params.id as string;
+    const playlistId = req.params.id;
+    if (typeof playlistId !== "string" && playlistId !== undefined) {
+        return res.status(400).json({ message: "Invalid data" });
+    }
     const playlists: PlayListTracksBd[] = await getAllPlayListTracks(playlistId);
     return res.status(200).json(playlists);
 }
