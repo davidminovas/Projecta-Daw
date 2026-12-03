@@ -29,7 +29,7 @@ export async function getUserById(idUser: string): Promise<SelectSuccessService<
     const request: sql.Request = pool.request();
 
 
-    const queryText: string = `Select * from [User] Where User.id = @id`;
+    const queryText: string = `Select * from [User] AS U Where U.id = @id`;
     request.input("id", sql.UniqueIdentifier, idUser);
 
 
@@ -58,7 +58,7 @@ export async function getUserById(idUser: string): Promise<SelectSuccessService<
 export async function createUser(user: User): Promise<CreateSuccessService | ErrorService> {
 
 
-    if (!isValidUser(user)) {
+    if (!await isValidUser(user)) {
         return { success: false, code: 400, message: "Invalid data" };
     }
 
@@ -66,12 +66,12 @@ export async function createUser(user: User): Promise<CreateSuccessService | Err
 
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
-    const queryText: string = `INSERT INTO User(id,email,country_id) 
+    const queryText: string = `INSERT INTO [User](id,email,country_id)
         VALUES(@id,@email,@country_id)`;
 
 
     request.input("id", sql.UniqueIdentifier, user.id);
-    request.input("email", sql.UniqueIdentifier, user.email);
+    request.input("email", sql.NVarChar, user.email.trim());
     request.input("country_id", sql.UniqueIdentifier, user.country);
 
     const result: IResult<number> = await request.query(queryText);
@@ -85,7 +85,7 @@ export async function createUser(user: User): Promise<CreateSuccessService | Err
 }
 
 export async function substitUser(user: User, idUser: string): Promise<PutSuccessService | ErrorService> {
-    if (!isValidUser(user)) {
+    if (!await isValidUser(user)) {
         return { success: false, code: 400, message: "Invalid data" };
     }
 
@@ -93,12 +93,12 @@ export async function substitUser(user: User, idUser: string): Promise<PutSucces
     const request: sql.Request = pool.request();
 
     const queryText: string = `UPDATE [User] SET 
-    id=@id,email=@email,country_id=@country_id
-    where track.id=@id
+    email=@email,country_id=@country_id
+    where id=@id
     `;
 
-    request.input("id", sql.UniqueIdentifier, user.id);
-    request.input("email", sql.Numeric, user.email);
+    request.input("id", sql.UniqueIdentifier, idUser);
+    request.input("email", sql.NVarChar, user.email.trim());
     request.input("country_id", sql.UniqueIdentifier, user.country);
 
     const result: IResult<number> = await request.query(queryText);
@@ -118,7 +118,7 @@ export async function deleteUser(idUser: string): Promise<DeletSuccessService | 
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
 
-    const queryText: string = `Delete from User Where User.id = @id`;
+    const queryText: string = `Delete from [User] Where [User].id = @id`;
     request.input("id", sql.UniqueIdentifier, idUser);
 
     const result: IResult<UserBD> = await request.query(queryText);
