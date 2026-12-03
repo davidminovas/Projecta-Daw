@@ -74,6 +74,7 @@ export async function substitCountry(country: Country, idCountry: string): Promi
     where country.id=@id
     `;
     request.input("name", sql.NVarChar, name);
+    request.input("id", sql.UniqueIdentifier, idCountry);
 
 
     const result: IResult<number> = await request.query(queryText);

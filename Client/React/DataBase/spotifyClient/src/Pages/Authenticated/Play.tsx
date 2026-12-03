@@ -164,7 +164,6 @@ const Play = () => {
 
     }
 
-
     function handleCklickRandom() {
         setHasPlayed(false);
         const trackRandom: trackView = {
@@ -226,7 +225,6 @@ const Play = () => {
         setTrack(tr);
 
     }
-
 
     return (
         <>
