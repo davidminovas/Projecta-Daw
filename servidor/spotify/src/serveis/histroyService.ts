@@ -39,16 +39,14 @@ export async function createHistory(history: History): Promise<CreateSuccessServ
     if (!await isValidHistori(history)) {
         return { success: false, code: 400, message: "Invalid data" };
     }
-    const uuid: string = randomUUID();
 
-    const historyRecord: HistoryBD = {
-        id: uuid,
-        user: history.user.trim().replace(/\s+/g, " "),
-        track: history.track.trim().replace(/\s+/g, " "),
-        date: new Date,
-    };
-
-    Historys.push(historyRecord);
+    const pool: ConnectionPool = await getConnection();
+    const request: sql.Request = pool.request();
+    request.input("user_id", sql.UniqueIdentifier, history.user);
+    request.input("track_id", sql.UniqueIdentifier, history.track);
+    const result: IResult<number> = await request.query(
+        `INSERT INTO History(user_id, track_id) VALUES(@user_id, @track_id)`
+    );
 
     return { success: true, code: 201, data: result.rowsAffected[0] };
 }
