@@ -1,4 +1,3 @@
-import { Historys } from "../interfaces/data/history/historys";
 import { CreateSuccessService } from "../interfaces/error/createSucessServide";
 import { ErrorService } from "../interfaces/error/errorService";
 import { HistoryBD } from "../interfaces/history/historyBD";

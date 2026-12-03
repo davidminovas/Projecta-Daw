@@ -1,7 +1,6 @@
 import { randomUUID } from "crypto";
 import { Artist } from "../interfaces/artist/artist";
 import { ArtistBD } from "../interfaces/artist/artistBD";
-import { artists } from "../interfaces/data/artist/artists.data";
 import { CreateSuccessService } from "../interfaces/error/createSucessServide";
 import { ErrorService } from "../interfaces/error/errorService";
 import { validatorArtist } from "../validators/artists.validator";

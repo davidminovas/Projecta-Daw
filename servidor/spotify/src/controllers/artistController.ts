@@ -1,5 +1,4 @@
 import { ArtistBD } from "../interfaces/artist/artistBD";
-import { artists } from "../interfaces/data/artist/artists.data";
 import { CreateSuccessService } from "../interfaces/error/createSucessServide";
 import { DeletSuccessService } from "../interfaces/error/deletSuccessServes";
 import { ErrorService } from "../interfaces/error/errorService";

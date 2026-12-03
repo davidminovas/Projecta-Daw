@@ -4,7 +4,6 @@ import { ErrorService } from "../interfaces/error/errorService";
 import { PutSuccessService } from "../interfaces/error/putSucessServidee";
 import { Response, Request } from "express";
 import { PlayListBd } from "../interfaces/playList/playListBD";
-import { PlayLists } from "../interfaces/data/playList/playLists";
 import { createPlaylist, deletePlaylist, getAllPlaylists, getPlaylistById, putPlaylist } from "../serveis/playListService";
 import { SelectSuccessService } from "../interfaces/error/selectSucessService";
 
