@@ -1,28 +1,19 @@
-import { Users } from "../interfaces/data/user/dataUser";
-import { MAXTITLE, MAXUSER } from "../interfaces/playList/constPlayList";
+import { MAXTITLE } from "../interfaces/playList/constPlayList";
 import { PlayList } from "../interfaces/playList/playList";
-import { UserBD } from "../interfaces/user/userBD";
+import { getUserById } from "../serveis/userService";
 
-export function isValidPlayList(pl: PlayList): boolean {
-
-
-    if (pl.id === null || pl.tittle === null || pl.user === null) {
+export async function isValidPlayList(pl: PlayList): Promise<boolean> {
+    if (
+        !pl ||
+        typeof pl.tittle !== "string" ||
+        typeof pl.user !== "string" ||
+        !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(pl.user)
+    ) {
         return false;
     }
     const longTitol: number = pl.tittle.trim().replace(/\s+/g, " ").length;
-    const longUser: number = pl.user.trim().replace(/\s+/g, " ").length;
-
-    if (longUser === 0 || longUser > MAXUSER) { return false }
     if (longTitol === 0 || longTitol > MAXTITLE) { return false }
 
-        const userOk: UserBD | undefined = Users.find(
-            (c: UserBD) => {
-                return c.id === pl.user
-            }
-        );
-    
-    if (!userOk) {
-            return false;
-        }
-        return true;
+    const user = await getUserById(pl.user);
+    return user.success;
 }
