@@ -56,8 +56,8 @@ export async function getPlaylistById(idPlayList: string
 export async function createPlaylist(playlist: PlayList): Promise<CreateSuccessService | ErrorService> {
 
 
-    if (!isValidPlayList(playlist)) {
-        return { success: false, code: 400, message: "fuck you" };
+    if (!await isValidPlayList(playlist)) {
+        return { success: false, code: 400, message: "Invalid data" };
     }
 
 
@@ -86,8 +86,8 @@ export async function createPlaylist(playlist: PlayList): Promise<CreateSuccessS
 
 
 export async function putPlaylist(playlist: PlayListBd, id: string | string[]): Promise<PutSuccessService | ErrorService> {
-    if (!isValidPlayList(playlist)) {
-        return { success: false, code: 400, message: "fuck you" };
+    if (!await isValidPlayList(playlist)) {
+        return { success: false, code: 400, message: "Invalid data" };
     }
 
 
@@ -96,7 +96,7 @@ export async function putPlaylist(playlist: PlayListBd, id: string | string[]): 
 
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
-    const queryText: string = `UPDATE PLAYLIST SET title=@title,user_id=@user_id)
+    const queryText: string = `UPDATE PLAYLIST SET title=@title,user_id=@user_id
         WHERE playlist.id=@id `;
 
 
@@ -112,10 +112,10 @@ export async function putPlaylist(playlist: PlayListBd, id: string | string[]): 
         return {
             success: false,
             code: 404,
-            message: "Playlist not found. fuck you"
+            message: "Playlist not found."
         }
     }
-    return { success: true, data: result.rowsAffected[0], code: 1 };
+    return { success: true, data: result.rowsAffected[0], code: 200 };
 }
 
 
