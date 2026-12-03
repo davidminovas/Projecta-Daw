@@ -46,7 +46,7 @@ export async function getTrackById(idTrack: string): Promise<SelectSuccessServic
 
 export async function createTrack(track: Track): Promise<CreateSuccessService | ErrorService> {
 
-    if (!isValidTrack(track)) {
+    if (!await isValidTrack(track)) {
         return { success: false, code: 400, message: "Invalid data" };
     }
 
@@ -68,7 +68,7 @@ export async function createTrack(track: Track): Promise<CreateSuccessService | 
 }
 
 export async function substitTrack(track: Track, idTrack: string): Promise<PutSuccessService | ErrorService> {
-    if (!isValidTrack(track)) {
+    if (!await isValidTrack(track)) {
         return { success: false, code: 400, message: "Invalid data" };
     }
 
