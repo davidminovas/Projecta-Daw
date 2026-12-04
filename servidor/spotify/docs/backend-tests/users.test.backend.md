@@ -46,3 +46,13 @@ Cas 2 — Camps obligatoris absents:
 ```
 
 **Esperat:** HTTP 400;
+
+
+
+Cas 3 — Correu superior a 60 caràcters:
+
+```json
+{"id":"D13A11A1-40C0-4D05-A2F1-55B9F6421CA1","email":"1234567890123456789012345678901234567890123456789012345678901@example.com","country":"131BADF9-4C0E-4C41-8E26-14D381B01FED"}
+```
+
+ HTTP 400  el correu supera el límit.
