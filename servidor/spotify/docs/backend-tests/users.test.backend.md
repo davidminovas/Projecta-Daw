@@ -26,5 +26,16 @@
 
 
 
+## POST /users
 
+**Descripció:** crear un usuari i comprovar camps absents i un correu superior al límit de 60 caràcters.
+
+**Peticions a Insomnia** — mètode `POST`, URL `http://localhost:3000/users`, Body > JSON:
+
+Cas 1 — Dades vàlides:
+
+```json
+{"id":"E13A11A1-40C0-4D05-A2F1-55B9F6421CA1","email":"backend.test.20261203@example.com","country":"131BADF9-4C0E-4C41-8E26-14D381B01FED"}
+```
+**Esperat:** HTTP 201;
 
