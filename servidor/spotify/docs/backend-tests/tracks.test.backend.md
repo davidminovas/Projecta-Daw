@@ -45,3 +45,11 @@ Cas 3 — Durada zero:
 {"title":"Bad duration","artist":"BFD7FC76-DF84-4E59-9040-EEF556E079FD","duration":0}
 ```
 **Esperat:**  HTTP 400 invàlids.
+
+Cas 4 — Artista inexistent:
+
+```json
+{"title":"Bad artist","artist":"AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA","duration":10}
+```
+
+**Esperat:**  HTTP 400 invàlids.
