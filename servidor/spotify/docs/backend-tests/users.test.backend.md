@@ -99,3 +99,7 @@ URL `http://localhost:3000/users/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA`
 1. `http://localhost:3000/users/E13A11A1-40C0-4D05-A2F1-55B9F6421CA1`
 
 **Esperat:** HTTP 204 per a l'eliminació;
+
+2. `http://localhost:3000/users/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA`
+
+ **Esperat:** HTTP 404 per l'ID absent.
