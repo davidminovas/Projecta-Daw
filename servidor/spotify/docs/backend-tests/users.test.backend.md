@@ -70,3 +70,11 @@ Cas 1 — Actualització vàlida, amb `{id}` igual a l'ID de la petició:
 ```
 
 **Esperat:** HTTP 200;
+
+Cas 2 — Camps obligatoris absents:
+
+```json
+{}
+```
+
+ HTTP 400 per dades absents;
