@@ -97,3 +97,16 @@ Cas 3 — ID inexistent. URL `http://localhost:3000/tracks/AAAAAAAA-AAAA-4AAA-8A
 2. URL `http://localhost:3000/tracks/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA`
 
 **Esperat:** HTTP 404 si no existeix.
+
+## POST /tracks/user/history
+
+**Descripció:** afegir una reproducció a l'historial i comprovar els camps obligatoris.
+
+**Peticions a Insomnia:** mètode `POST`, URL `http://localhost:3000/tracks/user/history`, Body > JSON.
+
+Cas 1 — Referències vàlides:
+
+```json
+{"user":"51D218C1-5256-481A-A641-709221519F98","track":"B4CDF58A-1846-4C43-A68F-88E86FDBE9D2"}
+```
+**Esperat:** HTTP 201;
