@@ -29,3 +29,12 @@ Cas 1 — Dades vàlides:
 ```json
 {"title":"API Test Track","artist":"BFD7FC76-DF84-4E59-9040-EEF556E079FD","duration":75}
 ```
+**Esperat:** HTTP 201
+
+Cas 2 — Camps obligatoris absents:
+
+```json
+{}
+```
+
+**Esperat:**  HTTP 400 invàlids.
