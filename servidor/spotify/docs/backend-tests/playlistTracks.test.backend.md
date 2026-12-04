@@ -41,3 +41,11 @@ Cas 3 — Playlist inexistent:
 ```
 
 **Esperat:** HTTP 400
+
+## DELETE /playListTracks/:id
+
+**Descripció:** provar l'eliminació d'una relació inexistent.
+
+**Petició a Insomnia:** mètode `DELETE`, URL `http://localhost:3000/playListTracks/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA`, sense body.
+
+**Esperat:** HTTP 404.
