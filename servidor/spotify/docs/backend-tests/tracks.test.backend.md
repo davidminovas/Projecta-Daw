@@ -53,3 +53,17 @@ Cas 4 — Artista inexistent:
 ```
 
 **Esperat:**  HTTP 400 invàlids.
+
+## PUT /tracks/:id
+
+**Descripció:** actualitzar una cançó i provar dades invàlides i un ID absent.
+
+**Peticions a Insomnia:** mètode `PUT`, Body > JSON.
+
+Cas 1 — Actualització vàlida. URL `http://localhost:3000/tracks/BA30A89B-725A-4C90-A50B-28C2CC30D142`:
+
+```json
+{"title":"API Track Updated","artist":"BFD7FC76-DF84-4E59-9040-EEF556E079FD","duration":90}
+```
+
+**Esperat:** HTTP 200;
