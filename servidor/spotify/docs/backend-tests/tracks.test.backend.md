@@ -93,3 +93,7 @@ Cas 3 — ID inexistent. URL `http://localhost:3000/tracks/AAAAAAAA-AAAA-4AAA-8A
 1. URL `http://localhost:3000/tracks/BA30A89B-725A-4C90-A50B-28C2CC30D142`
 
 **Esperat:** HTTP 204 per a l'eliminació;
+
+2. URL `http://localhost:3000/tracks/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA`
+
+**Esperat:** HTTP 404 si no existeix.
