@@ -25,4 +25,11 @@ Cas 1 — Referències vàlides:
 ```json
 {"playlist_id":"219B0E52-7CF3-4A35-99E4-3C8778F71157","track_id":"BA30A89B-725A-4C90-A50B-28C2CC30D142"}
 ```
-**Esperat:** HTTP 201 en crear;
+**Esperat:** HTTP 201;
+
+Cas 2 — Camps obligatoris absents:
+
+```json
+{}
+```
+**Esperat:** HTTP 400
