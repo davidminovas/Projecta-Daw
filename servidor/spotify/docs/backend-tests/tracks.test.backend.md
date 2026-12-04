@@ -83,3 +83,13 @@ Cas 3 — ID inexistent. URL `http://localhost:3000/tracks/AAAAAAAA-AAAA-4AAA-8A
 ```
 
 **Esperat:** HTTP 404 per l'ID absent.
+
+## DELETE /tracks/:id
+
+**Descripció:** eliminar la cançó de prova i provar un ID absent.
+
+**Peticions a Insomnia:** mètode `DELETE`, sense body.
+
+1. URL `http://localhost:3000/tracks/BA30A89B-725A-4C90-A50B-28C2CC30D142`
+
+**Esperat:** HTTP 204 per a l'eliminació;
