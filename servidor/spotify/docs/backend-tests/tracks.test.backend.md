@@ -9,3 +9,7 @@
 1. URL `http://localhost:3000/tracks`
 
 **Esperat:** Obtenir totes les cançons
+
+2. URL `http://localhost:3000/tracks/3679CA71-E2F6-49DE-A645-4363ECE03690`
+
+**Esperat:** HTTP 200 amb dades vàlides;
