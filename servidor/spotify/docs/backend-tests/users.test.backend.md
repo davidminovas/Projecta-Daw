@@ -55,7 +55,7 @@ Cas 3 — Correu superior a 60 caràcters:
 {"id":"D13A11A1-40C0-4D05-A2F1-55B9F6421CA1","email":"1234567890123456789012345678901234567890123456789012345678901@example.com","country":"131BADF9-4C0E-4C41-8E26-14D381B01FED"}
 ```
 
- HTTP 400  el correu supera el límit.
+**Esperat:**  HTTP 400  el correu supera el límit.
 
  ## PUT /users/:id
 
@@ -77,7 +77,7 @@ Cas 2 — Camps obligatoris absents:
 {}
 ```
 
- HTTP 400 per dades absents;
+**Esperat:**  HTTP 400 per dades absents;
 
 
  Cas 3 — ID inexistent:
@@ -89,3 +89,13 @@ URL `http://localhost:3000/users/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA`
 ```
 
  HTTP 404 per l'ID absent.
+
+ ## DELETE /users/:id
+
+**Descripció:** eliminar un usuari i provar un ID absent.
+
+**Peticions a Insomnia:** mètode `DELETE`, sense body.
+
+1. `http://localhost:3000/users/E13A11A1-40C0-4D05-A2F1-55B9F6421CA1`
+
+**Esperat:** HTTP 204 per a l'eliminació;
