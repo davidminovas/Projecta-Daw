@@ -67,3 +67,11 @@ Cas 1 — Actualització vàlida. URL `http://localhost:3000/tracks/BA30A89B-725
 ```
 
 **Esperat:** HTTP 200;
+
+Cas 2 — Camps obligatoris absents, amb la mateixa URL:
+
+```json
+{}
+```
+
+**Esperat:**  HTTP 400 per dades absents;
