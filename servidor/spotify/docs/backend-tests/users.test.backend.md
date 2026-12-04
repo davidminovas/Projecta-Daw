@@ -8,10 +8,14 @@
 
 1. `GET` `http://localhost:3000/users`
 
-**Esperat:** HTTP 200 amb tots els arrays
+**Esperat:** HTTP 200 amb tots els usuaris
 
 
+**Peticions a Insomnia:**
 
+2. `GET` `http://localhost:3000/users/51D218C1-5256-481A-A641-709221519F98`
+
+**Esperat:** HTTP 200 amb tots l'id d'un usuari concret 
 
 
 
