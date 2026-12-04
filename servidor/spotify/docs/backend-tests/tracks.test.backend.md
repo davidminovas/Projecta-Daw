@@ -110,3 +110,11 @@ Cas 1 — Referències vàlides:
 {"user":"51D218C1-5256-481A-A641-709221519F98","track":"B4CDF58A-1846-4C43-A68F-88E86FDBE9D2"}
 ```
 **Esperat:** HTTP 201;
+
+Cas 2 — Camps obligatoris absents:
+
+```json
+{}
+```
+
+**Esperat:** HTTP 400 si falten camps.
