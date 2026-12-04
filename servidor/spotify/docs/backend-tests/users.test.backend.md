@@ -56,3 +56,17 @@ Cas 3 — Correu superior a 60 caràcters:
 ```
 
  HTTP 400  el correu supera el límit.
+
+ ## PUT /users/:id
+
+**Descripció:** modificar les dades d'un usuari existent i provar dades/ID invàlids.
+
+**Peticions a Insomnia** — URL base `http://localhost:3000/users/{id}`, mètode `PUT`, Body > JSON:
+
+Cas 1 — Actualització vàlida, amb `{id}` igual a l'ID de la petició:
+
+```json
+{"id":"E13A11A1-40C0-4D05-A2F1-55B9F6421CA1","email":"backend.updated.20261203@example.com","country":"131BADF9-4C0E-4C41-8E26-14D381B01FED"}
+```
+
+**Esperat:** HTTP 200;
