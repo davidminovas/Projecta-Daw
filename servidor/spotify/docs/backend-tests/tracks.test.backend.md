@@ -17,3 +17,15 @@
 3. URL `http://localhost:3000/tracks/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA`
 
  HTTP 404 quan no existeix.
+
+ ## POST /tracks
+
+**Descripció:** crear una cançó; comprovar camps absents, durada zero i un artista inexistent.
+
+**Peticions a Insomnia:** mètode `POST`, URL `http://localhost:3000/tracks`, Body > JSON.
+
+Cas 1 — Dades vàlides:
+
+```json
+{"title":"API Test Track","artist":"BFD7FC76-DF84-4E59-9040-EEF556E079FD","duration":75}
+```
