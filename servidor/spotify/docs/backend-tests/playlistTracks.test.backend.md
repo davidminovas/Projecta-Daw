@@ -33,3 +33,11 @@ Cas 2 — Camps obligatoris absents:
 {}
 ```
 **Esperat:** HTTP 400
+
+Cas 3 — Playlist inexistent:
+
+```json
+{"playlist_id":"AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA","track_id":"B4CDF58A-1846-4C43-A68F-88E86FDBE9D2"}
+```
+
+**Esperat:** HTTP 400
