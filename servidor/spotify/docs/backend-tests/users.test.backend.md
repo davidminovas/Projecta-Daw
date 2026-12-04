@@ -78,3 +78,14 @@ Cas 2 — Camps obligatoris absents:
 ```
 
  HTTP 400 per dades absents;
+
+
+ Cas 3 — ID inexistent:
+
+URL `http://localhost:3000/users/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA`
+
+```json
+{"id":"AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA","email":"missing@example.com","country":"131BADF9-4C0E-4C41-8E26-14D381B01FED"}
+```
+
+ HTTP 404 per l'ID absent.
