@@ -37,3 +37,13 @@ Cas 3 — Àlbum inexistent:
 ```
 
 **Esperat:** HTTP 409.
+
+## DELETE /albumsTracks/:id
+
+**Descripció:** eliminar la relació existent i provar un identificador absent.
+
+**Peticions a Insomnia:** mètode `DELETE`, sense body.
+
+1. URL `http://localhost:3000/albumsTracks/090BB521-6F84-4E74-87D0-DAF7566ABE75`
+
+**Esperat:** HTTP 200 en eliminar;
