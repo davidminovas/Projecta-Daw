@@ -43,3 +43,11 @@ Cas 2 — Camp obligatori absent:
 ```
 
 **Esperat:** HTTP 400
+
+Cas 3 — Nom superior a 15 caràcters:
+
+```json
+{"name":"1234567890123456"}
+```
+
+**Esperat:** HTTP 400
