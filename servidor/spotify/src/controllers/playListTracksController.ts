@@ -33,7 +33,10 @@ export async function postPlayListTrackController(req: Request, res: Response): 
 }
 
 export async function deletePlayListTrackController(req: Request, res: Response): Promise<Response> {
-    const result: DeletSuccessService | ErrorService = await deletePlayListTrack(req.params.id as string);
+    const result: DeletSuccessService | ErrorService = await deletePlayListTrack(
+        req.params.playlistId as string,
+        req.params.trackId as string
+    );
 
     if (!result.success) {
         const errorResult = result as ErrorService;
