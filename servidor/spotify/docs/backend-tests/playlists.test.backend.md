@@ -38,3 +38,11 @@ Cas 2 — Camps obligatoris absents:
 {}
 ```
 **Esperat:** HTTP 400
+
+Cas 3 — Títol superior a 15 caràcters:
+
+```json
+{"tittle":"1234567890123456","user":"51D218C1-5256-481A-A641-709221519F98"}
+```
+
+**Esperat:** HTTP 400
