@@ -30,3 +30,11 @@ Cas 1 — Dades vàlides:
 {"artisticName":"API Test Two","name":"Second Test Artist","country":"131BADF9-4C0E-4C41-8E26-14D381B01FED"}
 ```
 **Esperat:** HTTP 201;
+
+Cas 2 — Camps obligatoris absents:
+
+```json
+{}
+```
+
+**Esperat:** HTTP 400
