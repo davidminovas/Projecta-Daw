@@ -75,3 +75,13 @@ Cas 3 — ID inexistent. URL `http://localhost:3000/artists/AAAAAAAA-AAAA-4AAA-8
 ```
 
 **Esperat:**  HTTP 400;
+
+## DELETE /artists/:id
+
+**Descripció:** eliminar un artista existent i un d'inexistent.
+
+**Peticions a Insomnia:** mètode `DELETE`, sense body.
+
+1. URL `http://localhost:3000/artists/8EB1BF45-6316-4121-9E58-7B03C7545592`
+
+**Esperat:** HTTP 200
