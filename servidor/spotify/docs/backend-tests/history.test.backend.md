@@ -38,3 +38,11 @@ Cas 2 — Camps obligatoris absents:
 ```
 
 **Esperat:** HTTP 400
+
+Cas 3 — Cançó inexistent:
+
+```json
+{"user":"51D218C1-5256-481A-A641-709221519F98","track":"AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA"}
+```
+
+**Esperat:** HTTP 400
