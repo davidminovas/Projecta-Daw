@@ -7,13 +7,11 @@ import type { PlaylistCardProps } from "./Types/PlayListCardProps";
 import "./PlayListCard.css";
 
 interface PlaylistTrack {
-    id: string;
     playlist_id: string;
     track_id: string;
 }
 
 interface PlaylistTrackView {
-    relationId: string;
     track: GetTrack;
 }
 
@@ -21,7 +19,7 @@ const PlaylistCard = ({ playlists }: PlaylistCardProps) => {
     const [selectedPlaylistId, setSelectedPlaylistId] = useState<string | null>(null);
     const [tracks, setTracks] = useState<PlaylistTrackView[]>([]);
     const [loadingPlaylistId, setLoadingPlaylistId] = useState<string | null>(null);
-    const [removingRelationId, setRemovingRelationId] = useState<string | null>(null);
+    const [removingTrackId, setRemovingTrackId] = useState<string | null>(null);
     const [addingTrackToPlaylistId, setAddingTrackToPlaylistId] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
 
@@ -47,7 +45,7 @@ const PlaylistCard = ({ playlists }: PlaylistCardProps) => {
                     const track = allTracks.find(
                         item => item.id.toLowerCase() === relation.track_id.toLowerCase()
                     );
-                    return track ? [{ relationId: relation.id, track }] : [];
+                    return track ? [{ track }] : [];
                 });
 
             setTracks(playlistTracks);
@@ -95,25 +93,28 @@ const PlaylistCard = ({ playlists }: PlaylistCardProps) => {
         }
     }
 
-    async function removeTrack(relationId: string) {
-        setRemovingRelationId(relationId);
+    async function removeTrack(playlistId: string, trackId: string) {
+        setRemovingTrackId(trackId);
         setError(null);
 
         try {
-            const response = await fetch(`${ENV.API_BASE_URL}/playListTracks/${relationId}`, {
-                method: "DELETE",
-            });
+            const response = await fetch(
+                `${ENV.API_BASE_URL}/playListTracks/${playlistId}/${trackId}`,
+                {
+                    method: "DELETE",
+                }
+            );
             if (!response.ok) {
                 throw new Error("No s'ha pogut treure la cançó de la playlist.");
             }
 
-            setTracks(current => current.filter(item => item.relationId !== relationId));
+            setTracks(current => current.filter(item => item.track.id !== trackId));
         } catch (caught: unknown) {
             setError(caught instanceof Error
                 ? caught.message
                 : "Error traient la cançó de la playlist.");
         } finally {
-            setRemovingRelationId(null);
+            setRemovingTrackId(null);
         }
     }
 
@@ -155,16 +156,16 @@ const PlaylistCard = ({ playlists }: PlaylistCardProps) => {
                         tracks.length > 0
                             ? (
                                 <ul className="playlist-card__tracks">
-                                    {tracks.map(({ relationId, track }) => (
-                                        <li className="playlist-card__track" key={relationId}>
+                                    {tracks.map(({ track }) => (
+                                        <li className="playlist-card__track" key={track.id}>
                                             <span>
                                                 {track.title} — {track.artist} ({track.duration})
                                             </span>
                                             <button
                                                 className="playlist-card__button playlist-card__button--remove"
                                                 type="button"
-                                                disabled={removingRelationId !== null}
-                                                onClick={() => void removeTrack(relationId)}
+                                                disabled={removingTrackId !== null}
+                                                onClick={() => void removeTrack(playlist.id, track.id)}
                                             >
                                                 Treu de la playlist
                                             </button>
