@@ -68,3 +68,11 @@ Cas 2 — Camps obligatoris absents, amb la mateixa URL:
 ```
 
 **Esperat:**  HTTP 400
+
+Cas 3 — ID inexistent. URL `http://localhost:3000/playList/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA`:
+
+```json
+{"tittle":"Missing","user":"E13A11A1-40C0-4D05-A2F1-55B9F6421CA1"}
+```
+
+**Esperat:**  HTTP 400
