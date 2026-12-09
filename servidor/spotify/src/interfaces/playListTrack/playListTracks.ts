@@ -1,7 +1,6 @@
 export interface PlayListTrack {
-    id: string;
-    playList: string;
-    track: string;
+    playlist_id: string;
+    track_id: string;
 }
 
 export interface PlayListTrackCreate {
