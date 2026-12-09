@@ -85,3 +85,7 @@ Cas 3 — ID inexistent. URL `http://localhost:3000/artists/AAAAAAAA-AAAA-4AAA-8
 1. URL `http://localhost:3000/artists/8EB1BF45-6316-4121-9E58-7B03C7545592`
 
 **Esperat:** HTTP 200
+
+2. URL `http://localhost:3000/artists/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA`
+
+**Esperat:** HTTP 404
