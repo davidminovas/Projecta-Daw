@@ -11,6 +11,7 @@ import ArtistView from './Pages/admin/Artist';
 import AlbumView from './Pages/admin/Album';
 import PlayListAdmin from './Pages/admin/PlayListAdmin';
 import HistoryAdmin from './Pages/admin/HistoryAdmin';
+import Profile from './Pages/Authenticated/Profile';
 
 
 
@@ -35,6 +36,7 @@ function App() {
       <Menu />
       <Routes>
         <Route path="/Play" element={<Play />} />
+        <Route path="/Profile" element={<Profile />} />
         <Route path="/Song" element={<Song />} />
         <Route path="/Artist" element={<ArtistView />} />
         <Route path="/Album" element={<AlbumView />} />
