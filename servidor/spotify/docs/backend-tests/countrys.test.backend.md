@@ -21,3 +21,17 @@
 2. URL `http://localhost:3000/countrys/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA`
 
 **Esperat:** HTTP 404
+
+## POST /countrys
+
+**Descripció:** crear un país i validar camps absents i un nom superior al límit (15 caràcters).
+
+**Peticions a Insomnia:** mètode `POST`, URL `http://localhost:3000/countrys`, Body > JSON.
+
+Cas 1 — Dades vàlides:
+
+```json
+{"name":"BackendTest"}
+```
+
+**Esperat:** HTTP 201
