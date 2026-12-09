@@ -25,6 +25,26 @@ export async function getAllHistory(): Promise<HistoryView[]> {
     return result.recordset;
 }
 
+export async function getHistoryByUserId(userId: string): Promise<HistoryView[]> {
+    const pool: ConnectionPool = await getConnection();
+    const request: sql.Request = pool.request();
+    request.input("userId", sql.UniqueIdentifier, userId);
+
+    const queryText: string = `
+        SELECT history.id, history.user_id, [User].email,
+            history.track_id, Track.title AS track_title,
+            Artist.name AS artist, history.[date] AS date
+        FROM History AS history
+        INNER JOIN [User] ON [User].id = history.user_id
+        INNER JOIN Track ON Track.id = history.track_id
+        INNER JOIN Artist ON Artist.id = Track.artist_id
+        WHERE history.user_id = @userId
+        ORDER BY history.[date] DESC
+    `;
+    const result: IResult<HistoryView> = await request.query(queryText);
+    return result.recordset;
+}
+
 export async function getHistoryById(idHistory: string): Promise<HistoryBD | undefined> {
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
