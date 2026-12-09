@@ -74,7 +74,43 @@ const PlaylistCard = ({ playlists, refreshPlaylists }: PlaylistCardProps) => {
         }
     }
 
+    async function deletePlaylist(playlistId: string) {
+        const playlist = playlists.find(item => item.id === playlistId);
+        if (!playlist || !window.confirm(`Vols eliminar la playlist "${playlist.title}"?`)) {
+            return;
+        }
 
+        setDeletingPlaylistId(playlistId);
+        setError(null);
+
+        try {
+            const response = await fetch(`${ENV.API_BASE_URL}/playList/${playlistId}`, {
+                method: "DELETE",
+            });
+            if (!response.ok) {
+                throw new Error(`No s'ha pogut eliminar la playlist (${response.status}).`);
+            }
+
+            if (selectedPlaylistId === playlistId) {
+                setSelectedPlaylistId(null);
+                setTracks([]);
+            }
+            if (addingTrackToPlaylistId === playlistId) {
+                setAddingTrackToPlaylistId(null);
+            }
+            if (editingPlaylistId === playlistId) {
+                setEditingPlaylistId(null);
+                setPlaylistTitle("");
+            }
+            await refreshPlaylists();
+        } catch (caught: unknown) {
+            setError(caught instanceof Error
+                ? caught.message
+                : "Error eliminant la playlist.");
+        } finally {
+            setDeletingPlaylistId(null);
+        }
+    }
 
     async function loadPlaylistTracks(playlistId: string) {
         setLoadingPlaylistId(playlistId);
