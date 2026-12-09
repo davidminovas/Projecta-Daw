@@ -8,4 +8,4 @@ export const playListTrackRuter: Router = Router();
 playListTrackRuter.get("/", getAllPlayListTrackController)
 playListTrackRuter.get("/:id", getAllPlayListTrackController)
 playListTrackRuter.post("/", postPlayListTrackController)
-playListTrackRuter.delete("/:id", deletePlayListTrackController)
+playListTrackRuter.delete("/:playlistId/:trackId", deletePlayListTrackController)
