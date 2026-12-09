@@ -9,3 +9,7 @@
 1. URL `http://localhost:3000/playList`
 
 **Esperat:** HTTP 200
+
+2. URL `http://localhost:3000/playList/C9684C00-F992-4874-9FAD-5D4ABFCF32F1`
+
+**Esperat:** HTTP 200
