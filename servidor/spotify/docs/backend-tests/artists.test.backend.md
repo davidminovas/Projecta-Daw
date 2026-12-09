@@ -38,3 +38,11 @@ Cas 2 — Camps obligatoris absents:
 ```
 
 **Esperat:** HTTP 400
+
+Cas 3 — Nom superior a 60 caràcters:
+
+```json
+{"artisticName":"A","name":"1234567890123456789012345678901234567890123456789012345678901","country":"131BADF9-4C0E-4C41-8E26-14D381B01FED"}
+```
+
+**Esperat:** HTTP 400
