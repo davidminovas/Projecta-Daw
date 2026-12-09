@@ -17,3 +17,17 @@
 3. URL `http://localhost:3000/playList/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA`
 
 **Esperat:** HTTP 404
+
+## POST /playList
+
+**Descripció:** crear una playlist i provar camps absents i un títol de 16 caràcters (límit: 15).
+
+**Peticions a Insomnia:** mètode `POST`, URL `http://localhost:3000/playList`, Body > JSON.
+
+Cas 1 — Dades vàlides:
+
+```json
+{"tittle":"API Test","user":"E13A11A1-40C0-4D05-A2F1-55B9F6421CA1"}
+```
+
+**Esperat:** HTTP 201
