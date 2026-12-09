@@ -86,3 +86,7 @@ Cas 3 — ID inexistent. URL `http://localhost:3000/playList/AAAAAAAA-AAAA-4AAA-
 1. URL `http://localhost:3000/playList/219B0E52-7CF3-4A35-99E4-3C8778F71157`
 
 **Esperat:** HTTP 204
+
+2. URL `http://localhost:3000/playList/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA`
+
+**Esperat:** HTTP 404
