@@ -13,3 +13,7 @@
 2. URL `http://localhost:3000/playList/C9684C00-F992-4874-9FAD-5D4ABFCF32F1`
 
 **Esperat:** HTTP 200
+
+3. URL `http://localhost:3000/playList/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA`
+
+**Esperat:** HTTP 404
