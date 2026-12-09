@@ -47,3 +47,17 @@ Cas 3 — Data impossible:
 ```
 
 **Esperat:** HTTP 400 per data invàlida.
+
+## PUT /albums/:id
+
+**Descripció:** actualitzar un àlbum, validar camps absents i provar un àlbum inexistent.
+
+**Peticions a Insomnia:** mètode `PUT`, Body > JSON.
+
+Cas 1 — Actualització vàlida. URL `http://localhost:3000/albums/D51C0B41-54E3-4B6A-A424-4A9D608A2977`:
+
+```json
+{"title":"API Album Updated","artist_id":"BFD7FC76-DF84-4E59-9040-EEF556E079FD","date":"2026-12-01"}
+```
+
+**Esperat:** HTTP 200;
