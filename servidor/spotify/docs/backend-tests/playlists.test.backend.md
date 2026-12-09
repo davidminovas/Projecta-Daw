@@ -60,3 +60,11 @@ Cas 1 — Actualització vàlida. URL `http://localhost:3000/playList/219B0E52-7
 ```
 
 **Esperat:** HTTP 200;
+
+Cas 2 — Camps obligatoris absents, amb la mateixa URL:
+
+```json
+{}
+```
+
+**Esperat:**  HTTP 400
