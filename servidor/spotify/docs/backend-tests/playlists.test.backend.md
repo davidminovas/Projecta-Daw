@@ -76,3 +76,13 @@ Cas 3 — ID inexistent. URL `http://localhost:3000/playList/AAAAAAAA-AAAA-4AAA-
 ```
 
 **Esperat:**  HTTP 400
+
+## DELETE /playList/:id
+
+**Descripció:** eliminar la playlist de prova i provar un ID absent.
+
+**Peticions a Insomnia:** mètode `DELETE`, sense body.
+
+1. URL `http://localhost:3000/playList/219B0E52-7CF3-4A35-99E4-3C8778F71157`
+
+**Esperat:** HTTP 204
