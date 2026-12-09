@@ -17,3 +17,7 @@
 1. URL `http://localhost:3000/countrys/131BADF9-4C0E-4C41-8E26-14D381B01FED`
 
 **Esperat:** HTTP 200
+
+2. URL `http://localhost:3000/countrys/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA`
+
+**Esperat:** HTTP 404
