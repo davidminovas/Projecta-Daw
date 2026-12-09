@@ -39,3 +39,11 @@ Cas 2 — Camps obligatoris absents:
 ```
 
 **Esperat:** HTTP 400 per dades absents
+
+Cas 3 — Data impossible:
+
+```json
+{"title":"Valid title","artist_id":"BFD7FC76-DF84-4E59-9040-EEF556E079FD","date":"2026-02-30"}
+```
+
+**Esperat:** HTTP 400 per data invàlida.
