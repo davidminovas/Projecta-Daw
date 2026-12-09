@@ -21,3 +21,11 @@ Cas 1 — Referències vàlides:
 ```
 
 **Esperat:** HTTP 201 i una relació;
+
+Cas 2 — Camps obligatoris absents:
+
+```json
+{}
+```
+
+**Esperat:** HTTP 400 per camps absents o IDs inexistents;
