@@ -65,3 +65,11 @@ Cas 1 — Actualització vàlida. URL `http://localhost:3000/countrys/131BADF9-4
 ```
 
 **Esperat:** HTTP 200
+
+Cas 2 — ID inexistent. URL `http://localhost:3000/countrys/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA`:
+
+```json
+{"name":"Nonexistent"}
+```
+
+**Esperat:** HTTP 404
