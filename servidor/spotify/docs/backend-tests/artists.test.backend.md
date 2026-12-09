@@ -9,3 +9,7 @@
 1. URL `http://localhost:3000/artists`
 
 **Esperat:** HTTP 200 
+
+2. URL `http://localhost:3000/artists/BFD7FC76-DF84-4E59-9040-EEF556E079FD`
+
+**Esperat:** HTTP 200 
