@@ -7,3 +7,17 @@
 **Petició a Insomnia:** mètode `GET`, URL `http://localhost:3000/albumsTracks/D51C0B41-54E3-4B6A-A424-4A9D608A2977`, sense body.
 
 **Esperat:** HTTP 200 i les relacions associades.
+
+## POST /albumsTracks
+
+**Descripció:** afegir una cançó a l'àlbum, rebutjar dades absents i referències inexistents, i detectar duplicats.
+
+**Peticions a Insomnia:** mètode `POST`, URL `http://localhost:3000/albumsTracks`, Body > JSON.
+
+Cas 1 — Referències vàlides:
+
+```json
+{"album_id":"D51C0B41-54E3-4B6A-A424-4A9D608A2977","track_id":"BA30A89B-725A-4C90-A50B-28C2CC30D142"}
+```
+
+**Esperat:** HTTP 201 i una relació;
