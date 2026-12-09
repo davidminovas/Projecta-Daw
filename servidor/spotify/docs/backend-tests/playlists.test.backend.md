@@ -46,3 +46,17 @@ Cas 3 — Títol superior a 15 caràcters:
 ```
 
 **Esperat:** HTTP 400
+
+## PUT /playList/:id
+
+**Descripció:** actualitzar una playlist; provar dades absents i una playlist inexistent.
+
+**Peticions a Insomnia:** mètode `PUT`, Body > JSON.
+
+Cas 1 — Actualització vàlida. URL `http://localhost:3000/playList/219B0E52-7CF3-4A35-99E4-3C8778F71157`:
+
+```json
+{"tittle":"API Changed","user":"E13A11A1-40C0-4D05-A2F1-55B9F6421CA1"}
+```
+
+**Esperat:** HTTP 200;
