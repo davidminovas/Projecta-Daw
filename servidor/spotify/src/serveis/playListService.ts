@@ -19,6 +19,17 @@ export async function getAllPlaylists(): Promise<PlayListBd[]> {
 
 }
 
+export async function getPlaylistsByUserId(userId: string): Promise<PlayListBd[]> {
+    const pool: ConnectionPool = await getConnection();
+    const request: sql.Request = pool.request();
+    request.input("userId", sql.UniqueIdentifier, userId);
+
+    const result: IResult<PlayListBd> = await request.query(
+        `SELECT * FROM Playlist WHERE user_id = @userId`
+    );
+    return result.recordset;
+}
+
 
 export async function getPlaylistById(idPlayList: string
 ): Promise<SelectSuccessService<PlayListBd> | ErrorService> {
