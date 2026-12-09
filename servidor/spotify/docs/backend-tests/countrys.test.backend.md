@@ -51,3 +51,17 @@ Cas 3 — Nom superior a 15 caràcters:
 ```
 
 **Esperat:** HTTP 400
+
+## PUT /countrys/:id
+
+**Descripció:** actualitzar un país existent i provar un identificador absent.
+
+**Peticions a Insomnia:** mètode `PUT`, Body > JSON.
+
+Cas 1 — Actualització vàlida. URL `http://localhost:3000/countrys/131BADF9-4C0E-4C41-8E26-14D381B01FED`:
+
+```json
+{"id":"131BADF9-4C0E-4C41-8E26-14D381B01FED","name":"BackendTmp"}
+```
+
+**Esperat:** HTTP 200
