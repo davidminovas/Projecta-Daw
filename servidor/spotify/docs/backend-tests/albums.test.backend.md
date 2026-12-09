@@ -87,3 +87,7 @@ Cas 3 — ID inexistent. URL `http://localhost:3000/albums/AAAAAAAA-AAAA-4AAA-8A
 1. URL `http://localhost:3000/albums/D51C0B41-54E3-4B6A-A424-4A9D608A2977`
 
 **Esperat:** HTTP 204;
+
+2. URL `http://localhost:3000/albums/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA`
+
+ **Esperat:** HTTP 404 si no existeix.
