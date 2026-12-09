@@ -31,3 +31,10 @@ Cas 1 — Dades vàlides:
 ```
 
 **Esperat:** HTTP 201
+
+Cas 2 — Camps obligatoris absents:
+
+```json
+{}
+```
+**Esperat:** HTTP 400
