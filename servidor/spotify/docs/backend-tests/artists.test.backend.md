@@ -59,3 +59,11 @@ Cas 1 — Actualització vàlida. URL `http://localhost:3000/artists/8EB1BF45-63
 {"artisticName":"API Changed","name":"Test Artist Updated","country":"131BADF9-4C0E-4C41-8E26-14D381B01FED"}
 ```
 **Esperat:** HTTP 200;
+
+Cas 2 — Camps obligatoris absents, amb la mateixa URL:
+
+```json
+{}
+```
+
+**Esperat:**  HTTP 400;
