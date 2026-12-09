@@ -47,3 +47,7 @@ Cas 3 — Àlbum inexistent:
 1. URL `http://localhost:3000/albumsTracks/090BB521-6F84-4E74-87D0-DAF7566ABE75`
 
 **Esperat:** HTTP 200 en eliminar;
+
+2. URL `http://localhost:3000/albumsTracks/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA`
+
+**Esperat:** HTTP 404 per l'ID absent.
