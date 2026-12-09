@@ -17,3 +17,17 @@
 3. URL `http://localhost:3000/albums/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA`
 
 **Esperat:** HTTP 404 per l'ID absent.
+
+## POST /albums
+
+**Descripció:** crear un àlbum i validar camps absents i una data impossible.
+
+**Peticions a Insomnia:** mètode `POST`, URL `http://localhost:3000/albums`, Body > JSON.
+
+Cas 1 — Dades vàlides:
+
+```json
+{"title":"API Test Album","artist_id":"BFD7FC76-DF84-4E59-9040-EEF556E079FD","date":"2026-12-03"}
+```
+
+**Esperat:** HTTP 201;
