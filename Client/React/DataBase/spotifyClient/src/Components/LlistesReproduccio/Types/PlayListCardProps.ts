@@ -3,4 +3,5 @@ import type { GETPlaylist } from "../../../APIManagement/PlayList/Interface/play
 
 export interface PlaylistCardProps {
     playlists: GETPlaylist[];
+    refreshPlaylists: () => Promise<void>;
 }

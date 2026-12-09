@@ -230,7 +230,10 @@ const Play = () => {
 
     return (
         <>
-            <PlaylistCard playlists={playlists} />
+            <PlaylistCard
+                playlists={playlists}
+                refreshPlaylists={carregarDadesPlaylist}
+            />
             <main>
                 {
                     tracks.length > 0
