@@ -29,3 +29,11 @@ Cas 2 — Camps obligatoris absents:
 ```
 
 **Esperat:** HTTP 400 per camps absents o IDs inexistents;
+
+Cas 3 — Àlbum inexistent:
+
+```json
+{"album_id":"AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA","track_id":"BA30A89B-725A-4C90-A50B-28C2CC30D142"}
+```
+
+**Esperat:** HTTP 409.
