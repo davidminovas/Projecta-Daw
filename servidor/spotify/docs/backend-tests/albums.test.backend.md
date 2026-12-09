@@ -77,3 +77,13 @@ Cas 3 — ID inexistent. URL `http://localhost:3000/albums/AAAAAAAA-AAAA-4AAA-8A
 ```
 
 **Esperat:** HTTP 404 per l'ID absent.
+
+## DELETE /albums/:id
+
+**Descripció:** eliminar l'àlbum de prova i provar un ID absent.
+
+**Peticions a Insomnia:** mètode `DELETE`, sense body.
+
+1. URL `http://localhost:3000/albums/D51C0B41-54E3-4B6A-A424-4A9D608A2977`
+
+**Esperat:** HTTP 204;
