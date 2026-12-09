@@ -32,8 +32,8 @@ export async function getAllPlayListTracks(playlistId?: string): Promise<PlayLis
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
     const queryText: string = playlistId
-        ? `SELECT id, playlist_id, track_id FROM PlaylistTracks WHERE playlist_id = @playlistId`
-        : `SELECT id, playlist_id, track_id FROM PlaylistTracks`;
+        ? `SELECT playlist_id, track_id FROM PlaylistTracks WHERE playlist_id = @playlistId`
+        : `SELECT playlist_id, track_id FROM PlaylistTracks`;
     if (playlistId) {
         request.input("playlistId", sql.UniqueIdentifier, playlistId);
     }
@@ -55,7 +55,7 @@ export async function createPlayListTrack(playListTracks: PlayListTrackCreate): 
     request.input("track_id", sql.UniqueIdentifier, playListTracks.track_id);
 
     const existing: IResult<PlayListTracksBd> = await request.query(
-        `SELECT id FROM PlaylistTracks WHERE playlist_id = @playlist_id AND track_id = @track_id`
+        `SELECT playlist_id, track_id FROM PlaylistTracks WHERE playlist_id = @playlist_id AND track_id = @track_id`
     );
     if (existing.recordset.length > 0) {
         return { success: false, code: 409, message: "La cançó ja forma part d'aquesta playlist" };
@@ -70,12 +70,17 @@ export async function createPlayListTrack(playListTracks: PlayListTrackCreate): 
 
 }
 
-export async function deletePlayListTrack(idPlayListTrack: string): Promise<DeletSuccessService | ErrorService> {
+export async function deletePlayListTrack(
+    playlistId: string,
+    trackId: string
+): Promise<DeletSuccessService | ErrorService> {
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
 
-    const queryText: string = `Delete from PlaylistTracks Where PlaylistTracks.id = @id`;
-    request.input("id", sql.UniqueIdentifier, idPlayListTrack);
+    const queryText: string = `DELETE FROM PlaylistTracks
+        WHERE playlist_id = @playlist_id AND track_id = @track_id`;
+    request.input("playlist_id", sql.UniqueIdentifier, playlistId);
+    request.input("track_id", sql.UniqueIdentifier, trackId);
 
     const result: IResult<PlayListTracksBd> = await request.query(queryText);
     if (result.rowsAffected[0] === 0) {
