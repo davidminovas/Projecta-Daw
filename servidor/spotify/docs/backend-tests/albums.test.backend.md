@@ -69,3 +69,11 @@ Cas 2 — Camps obligatoris absents, amb la mateixa URL:
 ```
 
 **Esperat:** HTTP 400 per dades absents;
+
+Cas 3 — ID inexistent. URL `http://localhost:3000/albums/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA`:
+
+```json
+{"title":"Missing","artist_id":"BFD7FC76-DF84-4E59-9040-EEF556E079FD","date":"2026-12-01"}
+```
+
+**Esperat:** HTTP 404 per l'ID absent.
