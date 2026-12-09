@@ -17,3 +17,16 @@
 3. URL `http://localhost:3000/historys/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA`
 
 **Esperat:**  HTTP 404
+
+## POST /historys
+
+**Descripció:** desar una reproducció i rebutjar dades absents o referències inexistents.
+
+**Peticions a Insomnia:** mètode `POST`, URL `http://localhost:3000/historys`, Body > JSON.
+
+Cas 1 — Referències vàlides:
+
+```json
+{"user":"51D218C1-5256-481A-A641-709221519F98","track":"B4CDF58A-1846-4C43-A68F-88E86FDBE9D2"}
+```
+**Esperat:** HTTP 201
