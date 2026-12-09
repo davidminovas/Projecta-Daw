@@ -105,6 +105,39 @@
     border-radius: 0.8rem;
 }
 
+.playlist-card__playlist-form {
+    display: grid;
+    gap: 0.85rem;
+    max-width: 40rem;
+    margin: 1rem 0;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.8rem;
+}
+
+.playlist-card__playlist-form label {
+    display: grid;
+    gap: 0.45rem;
+    color: #d7e0e8;
+    font-weight: 600;
+}
+
+.playlist-card__playlist-form input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.65rem 0.8rem;
+    color: #f4f7fb;
+    background: #111922;
+    border: 1px solid #344250;
+    border-radius: 0.65rem;
+}
+
+.playlist-card__playlist-form input:focus-visible {
+    outline: 3px solid #8af0ad;
+    outline-offset: 3px;
+}
+
 .playlist-card__add-form label {
     display: grid;
     gap: 0.45rem;

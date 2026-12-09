@@ -1,10 +1,11 @@
 
-import { useState } from "react";
+import { useState, type SubmitEvent } from "react";
 import { ENV } from "../../config/env";
 import type { GetTrack } from "../../APIManagement/Tracks/Interfaces/Track";
 import AddTrackToPlaylistForm from "./AddTrackToPlaylistForm";
 import type { PlaylistCardProps } from "./Types/PlayListCardProps";
 import "./PlayListCard.css";
+import { getUser } from "../../utils/getUser";
 
 interface PlaylistTrack {
     playlist_id: string;
@@ -15,13 +16,65 @@ interface PlaylistTrackView {
     track: GetTrack;
 }
 
-const PlaylistCard = ({ playlists }: PlaylistCardProps) => {
+const PlaylistCard = ({ playlists, refreshPlaylists }: PlaylistCardProps) => {
     const [selectedPlaylistId, setSelectedPlaylistId] = useState<string | null>(null);
     const [tracks, setTracks] = useState<PlaylistTrackView[]>([]);
     const [loadingPlaylistId, setLoadingPlaylistId] = useState<string | null>(null);
     const [removingTrackId, setRemovingTrackId] = useState<string | null>(null);
     const [addingTrackToPlaylistId, setAddingTrackToPlaylistId] = useState<string | null>(null);
+    const [creatingPlaylist, setCreatingPlaylist] = useState(false);
+    const [editingPlaylistId, setEditingPlaylistId] = useState<string | null>(null);
+    const [playlistTitle, setPlaylistTitle] = useState("");
+    const [savingPlaylist, setSavingPlaylist] = useState(false);
+    const [deletingPlaylistId, setDeletingPlaylistId] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
+
+    async function savePlaylist(event: SubmitEvent<HTMLFormElement>) {
+        event.preventDefault();
+        const title = playlistTitle.trim();
+        if (!title) {
+            setError("El nom de la playlist és obligatori.");
+            return;
+        }
+
+        const isEditing = editingPlaylistId !== null;
+        setSavingPlaylist(true);
+        setError(null);
+
+        try {
+            const response = await fetch(
+                isEditing
+                    ? `${ENV.API_BASE_URL}/playList/${editingPlaylistId}`
+                    : `${ENV.API_BASE_URL}/playList`,
+                {
+                    method: isEditing ? "PUT" : "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        tittle: title,
+                        user: getUser(),
+                    }),
+                }
+            );
+            if (!response.ok) {
+                throw new Error(
+                    `No s'ha pogut ${isEditing ? "modificar" : "crear"} la playlist (${response.status}).`
+                );
+            }
+
+            setCreatingPlaylist(false);
+            setEditingPlaylistId(null);
+            setPlaylistTitle("");
+            await refreshPlaylists();
+        } catch (caught: unknown) {
+            setError(caught instanceof Error
+                ? caught.message
+                : "Error desant la playlist.");
+        } finally {
+            setSavingPlaylist(false);
+        }
+    }
+
+
 
     async function loadPlaylistTracks(playlistId: string) {
         setLoadingPlaylistId(playlistId);
@@ -121,6 +174,55 @@ const PlaylistCard = ({ playlists }: PlaylistCardProps) => {
     return (
         <section className="playlist-card">
             <h2 className="playlist-card__heading">Les meves playlists</h2>
+            <button
+                className="playlist-card__button"
+                type="button"
+                disabled={savingPlaylist || deletingPlaylistId !== null}
+                onClick={() => {
+                    setCreatingPlaylist(true);
+                    setEditingPlaylistId(null);
+                    setAddingTrackToPlaylistId(null);
+                    setPlaylistTitle("");
+                    setError(null);
+                }}
+            >
+                Crea playlist
+            </button>
+            {(creatingPlaylist || editingPlaylistId !== null) && (
+                <form className="playlist-card__playlist-form" onSubmit={savePlaylist}>
+                    <label>
+                        Nom de la playlist
+                        <input
+                            type="text"
+                            value={playlistTitle}
+                            onChange={event => setPlaylistTitle(event.currentTarget.value)}
+                            maxLength={15}
+                            required
+                        />
+                    </label>
+                    <div className="playlist-card__actions">
+                        <button
+                            className="playlist-card__button"
+                            type="submit"
+                            disabled={savingPlaylist}
+                        >
+                            {savingPlaylist ? "Desant..." : "Desa"}
+                        </button>
+                        <button
+                            className="playlist-card__button playlist-card__button--secondary"
+                            type="button"
+                            disabled={savingPlaylist}
+                            onClick={() => {
+                                setCreatingPlaylist(false);
+                                setEditingPlaylistId(null);
+                                setPlaylistTitle("");
+                            }}
+                        >
+                            Cancel·la
+                        </button>
+                    </div>
+                </form>
+            )}
             {playlists.map((playlist) => (
                 <article className="playlist-card__item" key={playlist.id}>
                     <h3 className="playlist-card__title">{playlist.title}</h3>
@@ -145,6 +247,28 @@ const PlaylistCard = ({ playlists }: PlaylistCardProps) => {
                             )}
                         >
                             {addingTrackToPlaylistId === playlist.id ? "Cancel·la" : "Afegeix cançó"}
+                        </button>
+                        <button
+                            className="playlist-card__button playlist-card__button--secondary"
+                            type="button"
+                            disabled={savingPlaylist || deletingPlaylistId !== null}
+                            onClick={() => {
+                                setCreatingPlaylist(false);
+                                setAddingTrackToPlaylistId(null);
+                                setEditingPlaylistId(playlist.id);
+                                setPlaylistTitle(playlist.title);
+                                setError(null);
+                            }}
+                        >
+                            Edita
+                        </button>
+                        <button
+                            className="playlist-card__button playlist-card__button--remove"
+                            type="button"
+                            disabled={savingPlaylist || deletingPlaylistId !== null}
+                            onClick={() => void deletePlaylist(playlist.id)}
+                        >
+                            {deletingPlaylistId === playlist.id ? "Eliminant..." : "Elimina"}
                         </button>
                     </div>
                     {addingTrackToPlaylistId === playlist.id && (
