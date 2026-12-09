@@ -56,7 +56,52 @@ const Profile = () => {
     }, []);
 
     return (
-      
+        <main>
+            <h1>El meu perfil</h1>
+            {error && <p role="alert">{error}</p>}
+            {loading && <p>Carregant perfil...</p>}
+            {!loading && !error && (
+                <>
+                    <section>
+                        <h2>Les meves playlists</h2>
+                        {playlists.length === 0
+                            ? <p>No tens playlists.</p>
+                            : (
+                                <ul>
+                                    {playlists.map(playlist => (
+                                        <li key={playlist.id}>{playlist.title}</li>
+                                    ))}
+                                </ul>
+                            )}
+                    </section>
+                    <section>
+                        <h2>El meu historial</h2>
+                        {history.length === 0
+                            ? <p>No tens reproduccions a l'historial.</p>
+                            : (
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Cançó</th>
+                                            <th>Artista</th>
+                                            <th>Data</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {history.map(record => (
+                                            <tr key={record.id}>
+                                                <td>{record.track_title}</td>
+                                                <td>{record.artist}</td>
+                                                <td>{new Date(record.date).toLocaleString("ca-ES")}</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            )}
+                    </section>
+                </>
+            )}
+        </main>
     );
 };
 
