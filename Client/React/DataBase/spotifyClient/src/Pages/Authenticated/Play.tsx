@@ -10,6 +10,7 @@ import SongCard from "../../Components/Songs/SongCard";
 import type { Like } from "../../Components/Songs/Types/like";
 import type { trackView } from "../../Components/Songs/Types/trackView";
 import { ENV } from "../../config/env";
+import { getUser } from "../../utils/getUser";
 
 const Play = () => {
 
@@ -83,7 +84,8 @@ const Play = () => {
 
     async function carregarDadesPlaylist() {
 
-        const resposta: Response = await fetch(`${ENV.API_BASE_URL}/playList`);
+        const userId = encodeURIComponent(getUser());
+        const resposta: Response = await fetch(`${ENV.API_BASE_URL}/playList/user/${userId}`);
         const listPlaylist: GETPlaylist[] = await resposta.json() as GETPlaylist[];
         setPlaylist(listPlaylist);
     }
@@ -103,7 +105,7 @@ const Play = () => {
         }
         setTrack(tr);
         const newHistory: AddHistory = {
-            user: "51D218C1-5256-481A-A641-709221519F98",
+            user: getUser(),
             track: track.id
         }
         const response: Response = await fetch(
