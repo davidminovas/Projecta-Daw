@@ -17,3 +17,16 @@
 3. URL `http://localhost:3000/artists/AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA`
 
 **Esperat:** HTTP 404 
+
+## POST /artists
+
+**Descripció:** crear un artista; provar camps absents i un nom superior al límit de 60 caràcters.
+
+**Peticions a Insomnia:** mètode `POST`, URL `http://localhost:3000/artists`, Body > JSON.
+
+Cas 1 — Dades vàlides:
+
+```json
+{"artisticName":"API Test Two","name":"Second Test Artist","country":"131BADF9-4C0E-4C41-8E26-14D381B01FED"}
+```
+**Esperat:** HTTP 201;
