@@ -49,7 +49,11 @@ const Profile = () => {
             }
         }
 
-
+        void loadProfile();
+        return () => {
+            isMounted = false;
+        };
+    }, []);
 
     return (
       
