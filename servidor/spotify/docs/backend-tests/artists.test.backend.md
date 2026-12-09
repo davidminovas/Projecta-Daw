@@ -46,3 +46,16 @@ Cas 3 — Nom superior a 60 caràcters:
 ```
 
 **Esperat:** HTTP 400
+
+## PUT /artists/:id
+
+**Descripció:** modificar un artista existent, enviar dades invàlides i actualitzar un ID absent.
+
+**Peticions a Insomnia:** mètode `PUT`, Body > JSON.
+
+Cas 1 — Actualització vàlida. URL `http://localhost:3000/artists/8EB1BF45-6316-4121-9E58-7B03C7545592`:
+
+```json
+{"artisticName":"API Changed","name":"Test Artist Updated","country":"131BADF9-4C0E-4C41-8E26-14D381B01FED"}
+```
+**Esperat:** HTTP 200;
