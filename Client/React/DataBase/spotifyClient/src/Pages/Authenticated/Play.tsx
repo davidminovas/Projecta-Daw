@@ -182,6 +182,13 @@ const Play = () => {
         await incrementReproduction(selectedTrack);
     }
 
+    function handleCklickRandom() {
+        if (tracks.length === 0) return;
+
+        const randomTrack = tracks[Math.floor(Math.random() * tracks.length)];
+        void playTrack(randomTrack);
+    };
+
     function handelClickReset() {
         const tr = (prev: trackView): trackView => {
             setHasPlayed(false);
