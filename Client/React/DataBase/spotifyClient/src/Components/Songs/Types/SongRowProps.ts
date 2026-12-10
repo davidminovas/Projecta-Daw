@@ -3,7 +3,7 @@ import type { Track } from "../../../Model/Track";
 
 export interface SongRowProps {
     edit?: (t: Track) => void
-    play: (id: string) => void;
+    play: () => void;
     tittle: string;
     artist: string;
     duration: number;
