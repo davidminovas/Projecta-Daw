@@ -20,6 +20,7 @@ const ListSongs = (props: SongListProps) => {
                             artist_id={t.artist_id}
                             duration={t.duration}
                             edit={props.edit}
+                            play={() => props.play(t)}
                         />
                     }
                 )
