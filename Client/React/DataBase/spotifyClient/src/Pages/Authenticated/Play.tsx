@@ -165,7 +165,22 @@ const Play = () => {
 
     }
 
-
+    async function playTrack(selectedTrack: GetTrack) {
+        setTrack({
+            ...selectedTrack,
+            totalReproduction: 0,
+            likes: {
+                like: false,
+                totalLikes: 0,
+            },
+        });
+        setReproduction(prev => ({
+            ...prev,
+            title: selectedTrack.title,
+        }));
+        setHasPlayed(true);
+        await incrementReproduction(selectedTrack);
+    }
 
     function handelClickReset() {
         const tr = (prev: trackView): trackView => {
