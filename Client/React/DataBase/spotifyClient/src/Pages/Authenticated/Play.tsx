@@ -92,24 +92,17 @@ const Play = () => {
 
 
 
-    async function incrementReproduction(selectedTrack: GetTrack = {
-        id: track.id,
-        title: track.title,
-        artist: track.artist,
-        artist_id: "",
-        duration: track.duration,
-    }) {
+    async function incrementReproduction(selectedTrack: GetTrack) {
         if (!selectedTrack.id) {
             return false;
         }
 
-        const tr = (prev: trackView): trackView => {
-            return {
-                ...prev,
-                totalReproduction: prev.totalReproduction + 1,
-            }
-        }
-        setTrack(tr);
+        setTrack(prev => ({
+            ...prev,
+            totalReproduction: prev.id === selectedTrack.id
+                ? prev.totalReproduction + 1
+                : 1,
+        }));
         const newHistory: AddHistory = {
             user: getUser(),
             track: selectedTrack.id
@@ -173,6 +166,7 @@ const Play = () => {
     }
 
 
+
     function handelClickReset() {
         const tr = (prev: trackView): trackView => {
             setHasPlayed(false);
@@ -222,7 +216,7 @@ const Play = () => {
                 {
                     tracks.length > 0
                         ? <>
-                            <button type="button" onClick={}>
+                            <button type="button" onClick={handleCklickRandom}>
                                 Canvia la cançó
                             </button>
                             <table>
@@ -230,7 +224,7 @@ const Play = () => {
                                     <title></title>
                                 </thead>
                                 <tbody>
-                                    <ListSongs tracks={tracks} play={} />
+                                    <ListSongs tracks={tracks} play={playTrack} />
                                 </tbody>
                             </table>
                         </> 
@@ -241,7 +235,13 @@ const Play = () => {
 
                 {track.id && (
                     <SongCard trackInfo={track} play={() => {
-                       
+                        void playTrack({
+                            id: track.id,
+                            title: track.title,
+                            artist: track.artist,
+                            artist_id: "",
+                            duration: track.duration,
+                        });
                     }} like={() => gestionarLikes()} reset={() => handelClickReset()} second={timeSecond} minut={timeMinu} />
                 )}
                 <hr />
