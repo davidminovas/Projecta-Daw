@@ -92,8 +92,14 @@ const Play = () => {
 
 
 
-    async function incrementReproduction() {
-        if (!track.id) {
+    async function incrementReproduction(selectedTrack: GetTrack = {
+        id: track.id,
+        title: track.title,
+        artist: track.artist,
+        artist_id: "",
+        duration: track.duration,
+    }) {
+        if (!selectedTrack.id) {
             return false;
         }
 
@@ -106,7 +112,7 @@ const Play = () => {
         setTrack(tr);
         const newHistory: AddHistory = {
             user: getUser(),
-            track: track.id
+            track: selectedTrack.id
         }
         const response: Response = await fetch(
             `${ENV.API_BASE_URL}/tracks/user/history`,
@@ -126,7 +132,7 @@ const Play = () => {
     }
 
     function stopSong() {
-        setHasPlayed(!hasPlayed);
+        setHasPlayed(false);
     }
 
     function incrementVolumSong() {
@@ -166,28 +172,6 @@ const Play = () => {
 
     }
 
-    function handleCklickRandom() {
-        setHasPlayed(false);
-        const trackRandom: trackView = {
-
-            ...tracks[(Math.floor(Math.random() * tracks.length))],
-            totalReproduction: Math.floor(Math.random() * 100000),
-            likes: {
-                like: true,
-                totalLikes: 100
-
-            }
-
-        }
-        const tr = (prev: reproductionView): reproductionView => {
-            return {
-                volum: prev.volum,
-                title: prev.title
-            }
-        }
-        setTrack(trackRandom);
-        setReproduction(tr);
-    };
 
     function handelClickReset() {
         const tr = (prev: trackView): trackView => {
@@ -238,7 +222,7 @@ const Play = () => {
                 {
                     tracks.length > 0
                         ? <>
-                            <button type="button" onClick={handleCklickRandom}>
+                            <button type="button" onClick={}>
                                 Canvia la cançó
                             </button>
                             <table>
@@ -246,7 +230,7 @@ const Play = () => {
                                     <title></title>
                                 </thead>
                                 <tbody>
-                                    <ListSongs tracks={tracks} />
+                                    <ListSongs tracks={tracks} play={} />
                                 </tbody>
                             </table>
                         </> 
@@ -257,12 +241,7 @@ const Play = () => {
 
                 {track.id && (
                     <SongCard trackInfo={track} play={() => {
-                        incrementReproduction();
-                        setReproduction(prev => ({
-                            ...prev,
-                            title: track.title,
-                        }));
-                        setHasPlayed(prev => !prev);
+                       
                     }} like={() => gestionarLikes()} reset={() => handelClickReset()} second={timeSecond} minut={timeMinu} />
                 )}
                 <hr />
