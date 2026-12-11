@@ -1,7 +1,8 @@
 import { Request, Response } from "express";
 import { CreateSuccessService } from "../interfaces/error/createSucessServide";
+import { DeletSuccessService } from "../interfaces/error/deletSuccessServes";
 import { ErrorService } from "../interfaces/error/errorService";
-import { addLike, getLikedTrackIds } from "../serveis/likeService";
+import { addLike, getLikedTrackIds, removeLike } from "../serveis/likeService";
 
 const uuidPattern = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 
@@ -23,4 +24,20 @@ export async function addLikeController(req: Request, res: Response): Promise<Re
     }
 
     return res.status(result.code).json(result);
+}
+
+export async function removeLikeController(req: Request, res: Response): Promise<Response> {
+    const userId = req.params.userId as string;
+    const trackId = req.params.trackId as string;
+    if (!uuidPattern.test(userId) || !uuidPattern.test(trackId)) {
+        return res.status(400).json({ message: "Invalid like IDs" });
+    }
+
+    const result: DeletSuccessService | ErrorService = await removeLike(userId, trackId);
+    if (!result.success) {
+        const errorResult = result as ErrorService;
+        return res.status(result.code).json({ message: errorResult.message });
+    }
+
+    return res.status(result.code).send();
 }
