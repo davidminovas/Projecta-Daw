@@ -71,6 +71,40 @@ const UsersAdmin = () => {
     }
 
     return (
+        <main>
+            <h1>Administració d'usuaris</h1>
+            {error && <p role="alert">{error}</p>}
+            {loading && <p>Carregant usuaris...</p>}
+            {!loading && users.length === 0 && !error && <p>No hi ha usuaris registrats.</p>}
+            {!loading && users.length > 0 && (
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Correu electrònic</th>
+                            <th>País (ID)</th>
+                            <th>Accions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {users.map(user => (
+                            <tr key={user.id}>
+                                <td>{user.email}</td>
+                                <td>{user.country_id}</td>
+                                <td>
+                                    <button
+                                        type="button"
+                                        disabled={deletingUserId !== null}
+                                        onClick={() => void deleteUser(user)}
+                                    >
+                                        {deletingUserId === user.id ? "Eliminant..." : "Elimina"}
+                                    </button>
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            )}
+        </main>
     );
 };
 
