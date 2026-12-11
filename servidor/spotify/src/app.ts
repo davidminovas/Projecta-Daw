@@ -9,6 +9,7 @@ import { historyRuter } from "./rutes/historyRutes";
 import { playListTrackRuter } from "./rutes/playListTracksRutes";
 import { albumRuter } from "./rutes/albumRutes";
 import { albumTrackRuter } from "./rutes/albumTrackRutes";
+import { likeRuter } from "./rutes/likeRutes";
 import cors from "cors";
 import { corsOptions } from "./config/cors";
 
@@ -30,3 +31,4 @@ app.use("/historys", historyRuter);
 app.use("/playListTracks", playListTrackRuter);
 app.use("/albums", albumRuter);
 app.use("/albumsTracks", albumTrackRuter);
+app.use("/likes", likeRuter);
