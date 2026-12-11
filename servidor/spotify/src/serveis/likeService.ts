@@ -1,6 +1,7 @@
 import { ConnectionPool, IResult } from "mssql";
 import { getConnection } from "../config/database";
 import { CreateSuccessService } from "../interfaces/error/createSucessServide";
+import { DeletSuccessService } from "../interfaces/error/deletSuccessServes";
 import { ErrorService } from "../interfaces/error/errorService";
 import { isValidLike } from "../validators/likeValidator";
 import sql from "mssql";
@@ -43,3 +44,21 @@ export async function addLike(like: unknown): Promise<CreateSuccessService | Err
     return { success: true, code: 201, data: result.rowsAffected[0] };
 }
 
+export async function removeLike(
+    userId: string,
+    trackId: string
+): Promise<DeletSuccessService | ErrorService> {
+    const pool: ConnectionPool = await getConnection();
+    const request: sql.Request = pool.request();
+    request.input("user_id", sql.UniqueIdentifier, userId);
+    request.input("track_id", sql.UniqueIdentifier, trackId);
+
+    const result: IResult<LikeRecord> = await request.query(
+        `DELETE FROM Likes WHERE user_id = @user_id AND track_id = @track_id`
+    );
+    if (result.rowsAffected[0] === 0) {
+        return { success: false, code: 404, message: "Like not found." };
+    }
+
+    return { success: true, code: 204 } as DeletSuccessService;
+}
