@@ -27,6 +27,7 @@ const Play = () => {
     const [tracks, setTracks] = useState<GetTrack[]>([]);
     const [likedTrackIds, setLikedTrackIds] = useState<Set<string>>(new Set());
     const [likesLoaded, setLikesLoaded] = useState(false);
+    const [savingLikeTrackId, setSavingLikeTrackId] = useState<string | null>(null);
     const [likeError, setLikeError] = useState<string | null>(null);
     const [trackLoadError, setTrackLoadError] = useState<string | null>(null);
 
@@ -230,6 +231,50 @@ const Play = () => {
         setTrack(tr);
     }
 
+    async function gestionarLikes() {
+        if (!track.id || !likesLoaded || savingLikeTrackId !== null) {
+            return;
+        }
+
+        const trackId = track.id;
+        const userId = getUser();
+        const isLiked = likedTrackIds.has(trackId);
+        setSavingLikeTrackId(trackId);
+        setLikeError(null);
+
+        try {
+            const response = isLiked
+                ? await fetch(
+                    `${ENV.API_BASE_URL}/likes/${encodeURIComponent(userId)}/${encodeURIComponent(trackId)}`,
+                    { method: "DELETE" }
+                )
+                : await fetch(`${ENV.API_BASE_URL}/likes`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ user_id: userId, track_id: trackId }),
+                });
+            if (!response.ok) {
+                throw new Error(`No s'ha pogut actualitzar el favorit (${response.status}).`);
+            }
+
+            const updatedLikes = new Set(likedTrackIds);
+            if (isLiked) {
+                updatedLikes.delete(trackId);
+            } else {
+                updatedLikes.add(trackId);
+            }
+            setLikedTrackIds(updatedLikes);
+            setTrack(current => current.id === trackId
+                ? { ...current, likes: { like: !isLiked } }
+                : current);
+        } catch (caught: unknown) {
+            setLikeError(caught instanceof Error
+                ? caught.message
+                : "Error desant el favorit.");
+        } finally {
+            setSavingLikeTrackId(null);
+        }
+    }
 
     return (
         <>
@@ -268,7 +313,7 @@ const Play = () => {
                             artist_id: "",
                             duration: track.duration,
                         });
-                    }}  likeDisabled={!likesLoaded} likeError={likeError} reset={() => handelClickReset()} second={timeSecond} minut={timeMinu} />
+                    }} like={() => void gestionarLikes()} likeDisabled={!likesLoaded || savingLikeTrackId !== null} likeError={likeError} reset={() => handelClickReset()} second={timeSecond} minut={timeMinu} />
                 )}
                 <hr />
                 <ReproductionCard reproductionInfo={reproduction} augment={() => incrementVolumSong()} disminuir={() => disminucioVolumSong()} hasPlayed={hasPlayed} stop={() => stopSong()} />
