@@ -7,7 +7,6 @@ import ListSongs from "../../Components/Songs/listSong";
 import ReproductionCard from "../../Components/Songs/reproductionCard";
 import type { reproductionView } from "../../Components/Songs/reproductionCard/reproductionView";
 import SongCard from "../../Components/Songs/SongCard";
-import type { Like } from "../../Components/Songs/Types/like";
 import type { trackView } from "../../Components/Songs/Types/trackView";
 import { ENV } from "../../config/env";
 import { getUser } from "../../utils/getUser";
@@ -26,6 +25,10 @@ const Play = () => {
 
     const [playlists, setPlaylist] = useState<GETPlaylist[]>([]);
     const [tracks, setTracks] = useState<GetTrack[]>([]);
+    const [likedTrackIds, setLikedTrackIds] = useState<Set<string>>(new Set());
+    const [likesLoaded, setLikesLoaded] = useState(false);
+    const [likeError, setLikeError] = useState<string | null>(null);
+    const [trackLoadError, setTrackLoadError] = useState<string | null>(null);
 
     let [hasPlayed, setHasPlayed] = useState(false);
 
@@ -37,35 +40,63 @@ const Play = () => {
         totalReproduction: 0,
         likes: {
             like: false,
-            totalLikes: 0,
         },
     });
 
     async function chargeTrack() {
-        const resposta = await fetch(`${ENV.API_BASE_URL}/tracks`);
-        const listTrack: GetTrack[] = await resposta.json();
+        try {
+            const resposta = await fetch(`${ENV.API_BASE_URL}/tracks`);
+            if (!resposta.ok) {
+                throw new Error(`No s'han pogut carregar les cançons (${resposta.status}).`);
+            }
+            const listTrack: GetTrack[] = await resposta.json();
 
-        setTracks(listTrack);
+            setTracks(listTrack);
+            setTrackLoadError(null);
 
-        if (listTrack.length === 0) {
-            return;
+            let userLikes = new Set<string>();
+            try {
+                const userId = encodeURIComponent(getUser());
+                const likesResponse = await fetch(`${ENV.API_BASE_URL}/likes/user/${userId}`);
+                if (!likesResponse.ok) {
+                    throw new Error(`No s'han pogut carregar els favorits (${likesResponse.status}).`);
+                }
+                const likedIds: unknown = await likesResponse.json();
+                if (!Array.isArray(likedIds) || !likedIds.every(id => typeof id === "string")) {
+                    throw new Error("La resposta dels favorits no és vàlida.");
+                }
+
+                userLikes = new Set(likedIds);
+                setLikedTrackIds(userLikes);
+                setLikesLoaded(true);
+                setLikeError(null);
+            } catch (caught: unknown) {
+                setLikeError(caught instanceof Error
+                    ? caught.message
+                    : "Error carregant els favorits.");
+            }
+
+            if (listTrack.length === 0) {
+                return;
+            }
+
+            const initialTrack = listTrack[0];
+            setTrack({
+                ...initialTrack,
+                totalReproduction: 0,
+                likes: {
+                    like: userLikes.has(initialTrack.id),
+                },
+            });
+            setReproduction(prev => ({
+                ...prev,
+                title: initialTrack.title,
+            }));
+        } catch (caught: unknown) {
+            setTrackLoadError(caught instanceof Error
+                ? caught.message
+                : "Error carregant les cançons.");
         }
-
-        const initialTrack = listTrack[0];
-
-        setTrack({
-            ...initialTrack,
-            totalReproduction: 0,
-            likes: {
-                like: false,
-                totalLikes: 0,
-            },
-        });
-
-        setReproduction(prev => ({
-            ...prev,
-            title: initialTrack.title,
-        }));
     }
     useEffect(
         () => {
@@ -170,8 +201,7 @@ const Play = () => {
             ...selectedTrack,
             totalReproduction: 0,
             likes: {
-                like: false,
-                totalLikes: 0,
+                like: likedTrackIds.has(selectedTrack.id),
             },
         });
         setReproduction(prev => ({
@@ -195,38 +225,11 @@ const Play = () => {
             return {
                 ...prev,
                 totalReproduction: 0,
-                likes: {
-                    like: false,
-                    totalLikes: 0
-                }
             }
         };
         setTrack(tr);
     }
 
-    function gestionarLikes() {
-        const tr = (prev: trackView): trackView => {
-
-
-            let increment: number = 1;
-            if (prev.likes.like) {
-                increment = -1;
-
-            }
-            const likeObj: Like = {
-                like: !prev.likes.like,
-                totalLikes: prev.likes.totalLikes + increment
-            };
-
-
-            return {
-                ...prev,
-                likes: likeObj
-            }
-        }
-        setTrack(tr);
-
-    }
 
     return (
         <>
@@ -235,6 +238,7 @@ const Play = () => {
                 refreshPlaylists={carregarDadesPlaylist}
             />
             <main>
+                {trackLoadError && <p role="alert">{trackLoadError}</p>}
                 {
                     tracks.length > 0
                         ? <>
@@ -264,7 +268,7 @@ const Play = () => {
                             artist_id: "",
                             duration: track.duration,
                         });
-                    }} like={() => gestionarLikes()} reset={() => handelClickReset()} second={timeSecond} minut={timeMinu} />
+                    }}  likeDisabled={!likesLoaded} likeError={likeError} reset={() => handelClickReset()} second={timeSecond} minut={timeMinu} />
                 )}
                 <hr />
                 <ReproductionCard reproductionInfo={reproduction} augment={() => incrementVolumSong()} disminuir={() => disminucioVolumSong()} hasPlayed={hasPlayed} stop={() => stopSong()} />
