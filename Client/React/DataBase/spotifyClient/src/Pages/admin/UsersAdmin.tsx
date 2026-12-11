@@ -38,6 +38,10 @@ const UsersAdmin = () => {
             }
         }
 
+        void loadUsers();
+        return () => {
+            isMounted = false;
+        };
     }, []);
 
 
