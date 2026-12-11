@@ -38,6 +38,7 @@ const Menu = () => {
                     <Link className="area-menu__link" to="/Album">Àlbums</Link>
                     <Link className="area-menu__link" to="/PlayListAdmin">Playlists</Link>
                     <Link className="area-menu__link" to="/HistoryAdmin">Historial</Link>
+                    <Link className="area-menu__link" to="/UsersAdmin">Usuaris</Link>
                 </nav>
             )}
         </div>
