@@ -30,14 +30,21 @@ const SongCerd = (props: SongCardProps) => {
             <p> duration: {props.minut(props.trackInfo.duration)} : {props.second(props.trackInfo.duration)}</p>
             <p> Total reproducio: {props.trackInfo.totalReproduction}</p>
             <p>
-                <img
-                    className="song-reaction-image"
-                    src={props.trackInfo.likes.like ? like : dislike}
-                    onClick={() =>
-                        handelClickLike()
-                    }
-                />
-                {props.trackInfo.likes.totalLikes}
+                <button
+                    type="button"
+                    className="song-reaction-button"
+                    aria-label={props.trackInfo.likes.like ? "Treu dels favorits" : "Afegeix als favorits"}
+                    aria-pressed={props.trackInfo.likes.like}
+                    disabled={props.likeDisabled}
+                    onClick={handelClickLike}
+                >
+                    <img
+                        className="song-reaction-image"
+                        src={props.trackInfo.likes.like ? like : dislike}
+                        alt=""
+                    />
+                </button>
+                {props.likeError && <span role="alert">{props.likeError}</span>}
             </p>
             <p><button onClick={() => handeleClickPlay()}>Play</button></p>
             <p><button onClick={() => handelClickReset()}>Reset</button></p>
