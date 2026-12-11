@@ -1,5 +1,8 @@
 import { ConnectionPool, IResult } from "mssql";
 import { getConnection } from "../config/database";
+import { CreateSuccessService } from "../interfaces/error/createSucessServide";
+import { ErrorService } from "../interfaces/error/errorService";
+import { isValidLike } from "../validators/likeValidator";
 import sql from "mssql";
 
 interface LikeRecord {
@@ -17,4 +20,26 @@ export async function getLikedTrackIds(userId: string): Promise<string[]> {
     return result.recordset.map(like => like.track_id);
 }
 
+export async function addLike(like: unknown): Promise<CreateSuccessService | ErrorService> {
+    if (!isValidLike(like)) {
+        return { success: false, code: 400, message: "Invalid like data" };
+    }
+
+    const pool: ConnectionPool = await getConnection();
+    const request: sql.Request = pool.request();
+    request.input("user_id", sql.UniqueIdentifier, like.user_id);
+    request.input("track_id", sql.UniqueIdentifier, like.track_id);
+
+    const existing: IResult<LikeRecord> = await request.query(
+        `SELECT track_id FROM Likes WHERE user_id = @user_id AND track_id = @track_id`
+    );
+    if (existing.recordset.length > 0) {
+        return { success: false, code: 409, message: "La cançó ja és als favorits." };
+    }
+
+    const result: IResult<number> = await request.query(
+        `INSERT INTO Likes(user_id, track_id) VALUES(@user_id, @track_id)`
+    );
+    return { success: true, code: 201, data: result.rowsAffected[0] };
+}
 
