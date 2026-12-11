@@ -46,7 +46,12 @@ export async function putUserController(req: Request, res: Response): Promise<Re
 }
 
 export async function deleteUserController(req: Request, res: Response): Promise<Response> {
-    const result: DeletSuccessService | ErrorService = await deleteUser(req.params.id as string);
+    const userId = req.params.id as string;
+    if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(userId)) {
+        return res.status(400).json({ message: "Invalid user ID" });
+    }
+
+    const result: DeletSuccessService | ErrorService = await deleteUser(userId);
 
     if (!result.success) {
         const errorResult = result as ErrorService;
