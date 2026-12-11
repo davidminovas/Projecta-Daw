@@ -10,6 +10,7 @@ interface AdminUser {
 const UsersAdmin = () => {
     const [users, setUsers] = useState<AdminUser[]>([]);
     const [loading, setLoading] = useState(true);
+    const [deletingUserId, setDeletingUserId] = useState<string | null>(null);
     const [error, setError] = useState("");
 
     useEffect(() => {
@@ -44,7 +45,30 @@ const UsersAdmin = () => {
         };
     }, []);
 
+    async function deleteUser(user: AdminUser) {
+        const confirmed = window.confirm(
+            `Eliminar l'usuari ${user.email}?\nTambé s'eliminaran les seves playlists, l'historial i els favorits. Les cançons del catàleg es conservaran.`
+        );
+        if (!confirmed) return;
 
+        setDeletingUserId(user.id);
+        setError("");
+
+        try {
+            const response = await fetch(`${ENV.API_BASE_URL}/users/${user.id}`, {
+                method: "DELETE",
+            });
+            if (!response.ok) {
+                throw new Error(`No s'ha pogut eliminar l'usuari (${response.status}).`);
+            }
+
+            setUsers(current => current.filter(item => item.id !== user.id));
+        } catch (caught: unknown) {
+            setError(caught instanceof Error ? caught.message : "Error eliminant l'usuari.");
+        } finally {
+            setDeletingUserId(null);
+        }
+    }
 
     return (
     );
