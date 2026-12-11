@@ -116,18 +116,49 @@ export async function substitUser(user: User, idUser: string): Promise<PutSucces
 
 export async function deleteUser(idUser: string): Promise<DeletSuccessService | ErrorService> {
     const pool: ConnectionPool = await getConnection();
-    const request: sql.Request = pool.request();
+    const transaction = new sql.Transaction(pool);
+    await transaction.begin();
 
-    const queryText: string = `Delete from [User] Where [User].id = @id`;
-    request.input("id", sql.UniqueIdentifier, idUser);
+    try {
+        const request: sql.Request = new sql.Request(transaction);
+        request.input("id", sql.UniqueIdentifier, idUser);
 
-    const result: IResult<UserBD> = await request.query(queryText);
-    if (result.rowsAffected[0] === 0) {
-        return {
-            success: false,
-            code: 404,
-            message: "User not found"
+        const existingUser: IResult<UserBD> = await request.query(
+            `SELECT id FROM [User] WHERE id = @id`
+        );
+        if (existingUser.recordset.length === 0) {
+            await transaction.rollback();
+            return {
+                success: false,
+                code: 404,
+                message: "User not found"
+            };
         }
+
+        await request.query(`
+            DELETE FROM PlaylistTracks
+            WHERE playlist_id IN (SELECT id FROM Playlist WHERE user_id = @id)
+        `);
+        await request.query(`DELETE FROM Playlist WHERE user_id = @id`);
+        await request.query(`DELETE FROM History WHERE user_id = @id`);
+        await request.query(`DELETE FROM Likes WHERE user_id = @id`);
+
+        const result: IResult<UserBD> = await request.query(
+            `DELETE FROM [User] WHERE id = @id`
+        );
+        if (result.rowsAffected[0] === 0) {
+            await transaction.rollback();
+            return {
+                success: false,
+                code: 404,
+                message: "User not found"
+            };
+        }
+
+        await transaction.commit();
+    } catch (error) {
+        await transaction.rollback();
+        throw error;
     }
 
     return {
