@@ -2,7 +2,7 @@ import type { TrackCreate } from "./Interfaces/TtrackCreate";
 
 export async function PutTrack(newTrack: TrackCreate, id:string) {
 
-    const response: Response = await fetch(
+    await fetch(
         `http://localhost:3000/tracks/${id}`,
         {
             method: "PUT",
