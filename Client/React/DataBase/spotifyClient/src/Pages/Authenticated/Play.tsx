@@ -282,7 +282,7 @@ const Play = () => {
                 playlists={playlists}
                 refreshPlaylists={carregarDadesPlaylist}
             />
-            <main>
+            <main className="play-page">
                 {trackLoadError && <p role="alert">{trackLoadError}</p>}
                 {
                     tracks.length > 0
@@ -290,9 +290,14 @@ const Play = () => {
                             <button type="button" onClick={handleCklickRandom}>
                                 Canvia la cançó
                             </button>
-                            <table>
+                            <table className="track-table">
                                 <thead>
-                                    <title></title>
+                                    <tr>
+                                        <th>Cançó</th>
+                                        <th>Artista</th>
+                                        <th>Duració</th>
+                                        <th>Acció</th>
+                                    </tr>
                                 </thead>
                                 <tbody>
                                     <ListSongs tracks={tracks} play={playTrack} />

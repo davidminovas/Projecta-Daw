@@ -21,14 +21,18 @@ const ReproductionCard = (props: reproductionCardProps) => {
 
 
     return (
-        <>
-            <button onClick={() => incrementSong()}>+</button>
-            <p>{props.reproductionInfo.volum}</p>
-            <button onClick={() => disminuirSong()}>-</button>
-            {props.hasPlayed && <p>play song</p>}{!props.hasPlayed && <p>play not song</p>}
-            {props.hasPlayed && <p>{props.reproductionInfo.title}</p>}
-            {props.hasPlayed && <button onClick={() => stopSong()}>Stop</button>}
-        </>
+        <section className="reproduction-card">
+            <div className="reproduction-card__volume">
+                <button type="button" aria-label="Augmenta el volum" onClick={incrementSong}>+</button>
+                <span>{props.reproductionInfo.volum}</span>
+                <button type="button" aria-label="Disminueix el volum" onClick={disminuirSong}>-</button>
+            </div>
+            <div className="reproduction-card__status">
+                <p>{props.hasPlayed ? "Reproduint" : "Reproducció aturada"}</p>
+                {props.hasPlayed && <strong>{props.reproductionInfo.title}</strong>}
+                {props.hasPlayed && <button type="button" onClick={stopSong}>Stop</button>}
+            </div>
+        </section>
     )
 }
 

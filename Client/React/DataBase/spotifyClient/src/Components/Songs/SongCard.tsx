@@ -24,12 +24,14 @@ const SongCerd = (props: SongCardProps) => {
 
 
     return (
-        <>
-            <h1> {props.trackInfo.title}</h1>
-            <p>{props.trackInfo.artist}</p>
-            <p> duration: {props.minut(props.trackInfo.duration)} : {props.second(props.trackInfo.duration)}</p>
-            <p> Total reproducio: {props.trackInfo.totalReproduction}</p>
-            <p>
+        <section className="song-card">
+            <div className="song-card__details">
+                <h1>{props.trackInfo.title}</h1>
+                <p className="song-card__artist">{props.trackInfo.artist}</p>
+                <p>Duració: {props.minut(props.trackInfo.duration)}:{props.second(props.trackInfo.duration).toString().padStart(2, "0")}</p>
+                <p>Total reproduccions: {props.trackInfo.totalReproduction}</p>
+            </div>
+            <div className="song-card__actions">
                 <button
                     type="button"
                     className="song-reaction-button"
@@ -45,10 +47,10 @@ const SongCerd = (props: SongCardProps) => {
                     />
                 </button>
                 {props.likeError && <span role="alert">{props.likeError}</span>}
-            </p>
-            <p><button onClick={() => handeleClickPlay()}>Play</button></p>
-            <p><button onClick={() => handelClickReset()}>Reset</button></p>
-        </>
+                <button type="button" onClick={handeleClickPlay}>Play</button>
+                <button type="button" onClick={handelClickReset}>Reset</button>
+            </div>
+        </section>
     )
 }
 

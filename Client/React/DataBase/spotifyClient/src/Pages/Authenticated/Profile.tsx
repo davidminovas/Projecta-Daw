@@ -56,13 +56,13 @@ const Profile = () => {
     }, []);
 
     return (
-        <main>
+        <main className="profile-page">
             <h1>El meu perfil</h1>
             {error && <p role="alert">{error}</p>}
             {loading && <p>Carregant perfil...</p>}
             {!loading && !error && (
                 <>
-                    <section>
+                    <section className="profile-section">
                         <h2>Les meves playlists</h2>
                         {playlists.length === 0
                             ? <p>No tens playlists.</p>
@@ -74,7 +74,7 @@ const Profile = () => {
                                 </ul>
                             )}
                     </section>
-                    <section>
+                    <section className="profile-section">
                         <h2>El meu historial</h2>
                         {history.length === 0
                             ? <p>No tens reproduccions a l'historial.</p>
