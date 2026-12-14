@@ -198,13 +198,17 @@ const Play = () => {
     }
 
     async function playTrack(selectedTrack: GetTrack) {
-        setTrack({
+        if (hasPlayed) return;
+
+        setTrack(prev => ({
             ...selectedTrack,
-            totalReproduction: 0,
+            totalReproduction: prev.id === selectedTrack.id
+                ? prev.totalReproduction
+                : 0,
             likes: {
                 like: likedTrackIds.has(selectedTrack.id),
             },
-        });
+        }));
         setReproduction(prev => ({
             ...prev,
             title: selectedTrack.title,
@@ -287,7 +291,7 @@ const Play = () => {
                 {
                     tracks.length > 0
                         ? <>
-                            <button type="button" onClick={handleCklickRandom}>
+                            <button type="button" disabled={hasPlayed} onClick={handleCklickRandom}>
                                 Canvia la cançó
                             </button>
                             <table className="track-table">
@@ -300,7 +304,7 @@ const Play = () => {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <ListSongs tracks={tracks} play={playTrack} />
+                                    <ListSongs tracks={tracks} play={playTrack} playDisabled={hasPlayed} />
                                 </tbody>
                             </table>
                         </> 
@@ -318,7 +322,7 @@ const Play = () => {
                             artist_id: "",
                             duration: track.duration,
                         });
-                    }} like={() => void gestionarLikes()} likeDisabled={!likesLoaded || savingLikeTrackId !== null} likeError={likeError} reset={() => handelClickReset()} second={timeSecond} minut={timeMinu} />
+                    }} playDisabled={hasPlayed} like={() => void gestionarLikes()} likeDisabled={!likesLoaded || savingLikeTrackId !== null} likeError={likeError} reset={() => handelClickReset()} second={timeSecond} minut={timeMinu} />
                 )}
                 <hr />
                 <ReproductionCard reproductionInfo={reproduction} augment={() => incrementVolumSong()} disminuir={() => disminucioVolumSong()} hasPlayed={hasPlayed} stop={() => stopSong()} />

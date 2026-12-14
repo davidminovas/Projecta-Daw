@@ -6,6 +6,7 @@ export interface SongCardProps {
 
     trackInfo: trackView;
     play: () => void;
+    playDisabled?: boolean;
     like: () => void;
     likeDisabled?: boolean;
     likeError?: string | null;

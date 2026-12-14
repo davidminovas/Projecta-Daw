@@ -47,7 +47,7 @@ const SongCerd = (props: SongCardProps) => {
                     />
                 </button>
                 {props.likeError && <span role="alert">{props.likeError}</span>}
-                <button type="button" onClick={handeleClickPlay}>Play</button>
+                <button type="button" disabled={props.playDisabled} onClick={handeleClickPlay}>Play</button>
                 <button type="button" onClick={handelClickReset}>Reset</button>
             </div>
         </section>

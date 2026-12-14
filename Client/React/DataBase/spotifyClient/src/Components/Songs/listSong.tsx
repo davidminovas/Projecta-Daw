@@ -21,6 +21,7 @@ const ListSongs = (props: SongListProps) => {
                             duration={t.duration}
                             edit={props.edit}
                             play={() => props.play?.(t)}
+                            playDisabled={props.playDisabled}
                         />
                     }
                 )
