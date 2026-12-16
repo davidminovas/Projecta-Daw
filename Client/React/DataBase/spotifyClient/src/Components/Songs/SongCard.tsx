@@ -30,6 +30,8 @@ const SongCerd = (props: SongCardProps) => {
                 <p className="song-card__artist">{props.trackInfo.artist}</p>
                 <p>Duració: {props.minut(props.trackInfo.duration)}:{props.second(props.trackInfo.duration).toString().padStart(2, "0")}</p>
                 <p>Total reproduccions: {props.trackInfo.totalReproduction}</p>
+                {props.likeCount !== null && <p>Likes: {props.likeCount}</p>}
+                {props.likeCountError && <p role="alert">{props.likeCountError}</p>}
             </div>
             <div className="song-card__actions">
                 <button
