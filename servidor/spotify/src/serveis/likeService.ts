@@ -10,6 +10,10 @@ interface LikeRecord {
     track_id: string;
 }
 
+interface LikeCountRecord {
+    like_count: number;
+}
+
 export async function getLikedTrackIds(userId: string): Promise<string[]> {
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
@@ -19,6 +23,17 @@ export async function getLikedTrackIds(userId: string): Promise<string[]> {
         `SELECT track_id FROM Likes WHERE user_id = @user_id`
     );
     return result.recordset.map(like => like.track_id);
+}
+
+export async function getLikeCountByTrack(trackId: string): Promise<number> {
+    const pool: ConnectionPool = await getConnection();
+    const request: sql.Request = pool.request();
+    request.input("track_id", sql.UniqueIdentifier, trackId);
+
+    const result: IResult<LikeCountRecord> = await request.query(
+        `SELECT COUNT(*) AS like_count FROM Likes WHERE track_id = @track_id`
+    );
+    return result.recordset[0].like_count;
 }
 
 export async function addLike(like: unknown): Promise<CreateSuccessService | ErrorService> {
