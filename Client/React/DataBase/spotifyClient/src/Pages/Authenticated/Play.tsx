@@ -29,6 +29,11 @@ const Play = () => {
     const [likesLoaded, setLikesLoaded] = useState(false);
     const [savingLikeTrackId, setSavingLikeTrackId] = useState<string | null>(null);
     const [likeError, setLikeError] = useState<string | null>(null);
+    const [likeCountState, setLikeCountState] = useState<{
+        trackId: string;
+        count: number | null;
+        error: string | null;
+    }>({ trackId: "", count: null, error: null });
     const [trackLoadError, setTrackLoadError] = useState<string | null>(null);
 
     let [hasPlayed, setHasPlayed] = useState(false);
@@ -104,6 +109,55 @@ const Play = () => {
             chargeTrack();
             carregarDadesPlaylist();
         }, []);
+
+    useEffect(() => {
+        if (!track.id) {
+            return;
+        }
+
+        let isCurrentTrack = true;
+        async function loadLikeCount() {
+            try {
+                const response = await fetch(
+                    `${ENV.API_BASE_URL}/likes/track/${encodeURIComponent(track.id)}/count`
+                );
+                if (!response.ok) {
+                    throw new Error(`No s'ha pogut carregar el nombre de likes (${response.status}).`);
+                }
+
+                const result: unknown = await response.json();
+                if (
+                    typeof result !== "object" ||
+                    result === null ||
+                    !("count" in result) ||
+                    typeof result.count !== "number" ||
+                    !Number.isInteger(result.count) ||
+                    result.count < 0
+                ) {
+                    throw new Error("La resposta del nombre de likes no és vàlida.");
+                }
+
+                if (isCurrentTrack) {
+                    setLikeCountState({ trackId: track.id, count: result.count, error: null });
+                }
+            } catch (caught: unknown) {
+                if (isCurrentTrack) {
+                    setLikeCountState({
+                        trackId: track.id,
+                        count: null,
+                        error: caught instanceof Error
+                            ? caught.message
+                            : "Error carregant el nombre de likes.",
+                    });
+                }
+            }
+        }
+
+        void loadLikeCount();
+        return () => {
+            isCurrentTrack = false;
+        };
+    }, [track.id]);
 
     const [reproduction, setReproduction] = useState<reproductionView>(
         {
@@ -268,6 +322,9 @@ const Play = () => {
                 updatedLikes.add(trackId);
             }
             setLikedTrackIds(updatedLikes);
+            setLikeCountState(current => current.trackId === trackId && current.count !== null
+                ? { ...current, count: current.count + (isLiked ? -1 : 1) }
+                : current);
             setTrack(current => current.id === trackId
                 ? { ...current, likes: { like: !isLiked } }
                 : current);
@@ -322,7 +379,7 @@ const Play = () => {
                             artist_id: "",
                             duration: track.duration,
                         });
-                    }} playDisabled={hasPlayed} like={() => void gestionarLikes()} likeDisabled={!likesLoaded || savingLikeTrackId !== null} likeError={likeError} reset={() => handelClickReset()} second={timeSecond} minut={timeMinu} />
+                    }} playDisabled={hasPlayed} like={() => void gestionarLikes()} likeDisabled={!likesLoaded || savingLikeTrackId !== null} likeError={likeError} likeCount={likeCountState.trackId === track.id ? likeCountState.count : null} likeCountError={likeCountState.trackId === track.id ? likeCountState.error : null} reset={() => handelClickReset()} second={timeSecond} minut={timeMinu} />
                 )}
                 <hr />
                 <ReproductionCard reproductionInfo={reproduction} augment={() => incrementVolumSong()} disminuir={() => disminucioVolumSong()} hasPlayed={hasPlayed} stop={() => stopSong()} />
